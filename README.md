@@ -54,6 +54,30 @@ Requirements: Node `^22.22.2` or `>=24.15`, npm, a free [Supabase](https://supab
    npm run dev
    ```
 
+### Magic link sign-in in local development
+
+In Supabase, **Authentication → URL Configuration → Redirect URLs** must contain
+`http://localhost:5173/**`, otherwise the link in the email does not bring you back to the app.
+
+The built-in Supabase email service sends only a few emails per hour: if you hit the limit, wait or
+configure your own SMTP server (Authentication → Emails → SMTP Settings).
+
+## Deploy
+
+The app is a static SPA, deployed on [Vercel](https://vercel.com) (free plan, automatic deployment on
+every push). `vercel.json` rewrites every route to `index.html`, so links such as `/capture` work when
+opened directly.
+
+1. On Vercel, **Add New → Project** and import the GitHub repository. The Vite preset is detected
+   (build command `npm run build`, output directory `dist`).
+2. In **Settings → Environment Variables**, add `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`
+   (same values as `.env.local`), then deploy. They are read at build time: redeploy after changing
+   them.
+3. In Supabase, **Authentication → URL Configuration**:
+   - **Site URL**: your Vercel URL, e.g. `https://your-app.vercel.app`;
+   - **Redirect URLs**: `https://your-app.vercel.app/**` and `http://localhost:5173/**`.
+4. Open the Vercel URL on Android with Chrome, sign in, then **Add to Home screen** / **Install app**.
+
 ## Scripts
 
 | Script              | Description                                                                    |
