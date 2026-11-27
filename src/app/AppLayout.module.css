@@ -14,6 +14,12 @@
   padding-bottom: calc(var(--nav-height) + var(--space-5) + env(safe-area-inset-bottom));
 }
 
+.accountBar {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: var(--space-4);
+}
+
 .nav {
   position: fixed;
   inset-inline: 0;

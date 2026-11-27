@@ -1,0 +1,13 @@
+.screen {
+  min-height: 100dvh;
+  background-color: var(--color-bg);
+}
+
+.visuallyHidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

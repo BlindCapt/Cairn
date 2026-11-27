@@ -62,6 +62,8 @@ export default defineConfig({
     environment: 'jsdom',
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
+    // Fixed time zone ahead of UTC, so date tests can catch UTC/local mix-ups.
+    env: { TZ: 'Europe/Paris' },
     css: { modules: { classNameStrategy: 'non-scoped' } },
   },
 });

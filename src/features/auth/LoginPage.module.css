@@ -1,0 +1,113 @@
+.page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: var(--space-5) var(--space-4);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 24rem;
+  padding: var(--space-6) var(--space-5);
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.title {
+  color: var(--color-text);
+}
+
+.form,
+.sent {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.hint {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.label {
+  font-weight: var(--font-weight-medium);
+}
+
+.input {
+  min-height: var(--touch-target-min);
+  padding-inline: var(--space-3);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+}
+
+.input:disabled {
+  background-color: var(--color-surface-muted);
+}
+
+/* Calm, never red: "no pressure" applies to errors too. */
+.error {
+  padding: var(--space-3);
+  border-radius: var(--radius-md);
+  background-color: var(--color-attention-soft);
+  color: var(--color-attention);
+  font-size: var(--font-size-sm);
+}
+
+.email {
+  overflow-wrap: anywhere;
+}
+
+.primaryButton,
+.secondaryButton {
+  min-height: var(--touch-target-min);
+  padding-inline: var(--space-4);
+  border-radius: var(--radius-md);
+  font: inherit;
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.primaryButton {
+  border: 1px solid var(--color-accent);
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.primaryButton:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+}
+
+.primaryButton:disabled {
+  background-color: var(--color-disabled);
+  border-color: var(--color-disabled);
+  cursor: default;
+}
+
+.secondaryButton {
+  border: 1px solid var(--color-border-strong);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+.secondaryButton:hover {
+  background-color: var(--color-surface-muted);
+}

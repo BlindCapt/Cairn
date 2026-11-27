@@ -1,11 +1,20 @@
 import { NavLink, Outlet } from 'react-router';
+import { SignOutButton, useAuth } from '@/features/auth';
+import { useReturnOverdueCaptures } from '@/features/capture';
 import { navEntries } from './routes';
 import styles from './AppLayout.module.css';
 
 export function AppLayout() {
+  const { user } = useAuth();
+  useReturnOverdueCaptures(user?.id);
+
   return (
     <div className={styles.shell}>
       <main className={styles.main}>
+        {/* Temporary: moves to the settings screen later. */}
+        <div className={styles.accountBar}>
+          <SignOutButton />
+        </div>
         <Outlet />
       </main>
       <nav className={styles.nav} aria-label="Navigation principale">

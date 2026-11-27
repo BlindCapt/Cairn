@@ -1,5 +1,5 @@
 import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
-import { LoginPage } from '@/features/auth';
+import { LoginPage, RequireAuth, RequireGuest } from '@/features/auth';
 import { CapturePage } from '@/features/capture';
 import { ItemsPage } from '@/features/items';
 import { ProfilesPage } from '@/features/profiles';
@@ -10,16 +10,25 @@ import { paths } from './routes';
 
 export const routes: RouteObject[] = [
   {
-    element: <AppLayout />,
+    // Every app screen requires a session.
+    element: <RequireAuth redirectTo={paths.login} />,
     children: [
-      { path: paths.today, element: <TodayPage /> },
-      { path: paths.week, element: <WeekPage /> },
-      { path: paths.capture, element: <CapturePage /> },
-      { path: paths.profiles, element: <ProfilesPage /> },
-      { path: paths.items, element: <ItemsPage /> },
+      {
+        element: <AppLayout />,
+        children: [
+          { path: paths.today, element: <TodayPage /> },
+          { path: paths.week, element: <WeekPage /> },
+          { path: paths.capture, element: <CapturePage /> },
+          { path: paths.profiles, element: <ProfilesPage /> },
+          { path: paths.items, element: <ItemsPage /> },
+        ],
+      },
     ],
   },
-  { path: paths.login, element: <LoginPage /> },
+  {
+    element: <RequireGuest redirectTo={paths.today} />,
+    children: [{ path: paths.login, element: <LoginPage /> }],
+  },
   { path: '*', element: <Navigate to={paths.today} replace /> },
 ];
 
