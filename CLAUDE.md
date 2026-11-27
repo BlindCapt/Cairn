@@ -4,6 +4,8 @@ PWA de productivité perso, open source, pour tenir une journée **sans pression
 On s'appuie sur des **repères** plutôt que sur des horaires.
 L'utilisateur compose ses journées à partir d'une bibliothèque d'items et de profils de journée.
 
+Lire `docs/product-spec.md` ; maquettes dans `docs/mockups/` (fonctionnalités, pas le style).
+
 ## Produit
 
 - **Items** : bibliothèque unique, chaque item (tâche à cocher ou bloc à démarrer) existe une seule fois.
