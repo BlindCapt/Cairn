@@ -1,18 +1,25 @@
 /** Route paths, shared by the router and the navigation bar. */
 export const paths = {
   today: '/',
-  week: '/week',
   capture: '/capture',
   profiles: '/profiles',
   items: '/items',
+  settings: '/settings',
   login: '/login',
 } as const;
 
-/** Main navigation, in display order. Labels are user-facing (French). */
-export const navEntries = [
-  { to: paths.today, label: 'Aujourd’hui' },
-  { to: paths.week, label: 'Semaine' },
-  { to: paths.capture, label: 'Capture' },
-  { to: paths.profiles, label: 'Profils' },
-  { to: paths.items, label: 'Items' },
-] as const;
+/** Data attached to each app route (`handle`), read by the layout header. */
+export interface RouteHandle {
+  /** Screen title (French), shown in the header and the browser tab. */
+  title: string;
+  /** Secondary screen: the header shows "Retour" instead of the settings link. */
+  secondary?: boolean;
+}
+
+export function isRouteHandle(value: unknown): value is RouteHandle {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    typeof (value as { title?: unknown }).title === 'string'
+  );
+}

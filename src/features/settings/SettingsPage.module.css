@@ -1,0 +1,25 @@
+.section {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-1);
+}
+
+.heading {
+  margin-bottom: var(--space-2);
+  font-size: var(--font-size-lg);
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.value {
+  margin-bottom: var(--space-3);
+  overflow-wrap: anywhere;
+}
+
+.value:last-child {
+  margin-bottom: 0;
+}

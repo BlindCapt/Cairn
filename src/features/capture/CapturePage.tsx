@@ -1,3 +1,10 @@
+import { EmptyState } from '@/shared/ui';
+
 export function CapturePage() {
-  return <h1>Capture</h1>;
+  return (
+    <EmptyState
+      title="Rien à trier"
+      description="La Capture sert à noter une idée en 2 secondes. Tu décides ensuite : pour aujourd’hui, pour une date, ou traitée."
+    />
+  );
 }

@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import styles from './SignOutButton.module.css';
+import { Button } from '@/shared/ui';
 import { useAuth } from './useAuth';
 
 export function SignOutButton() {
@@ -16,8 +16,8 @@ export function SignOutButton() {
   }
 
   return (
-    <button type="button" className={styles.button} onClick={handleClick} disabled={pending}>
+    <Button onClick={handleClick} pending={pending}>
       Se déconnecter
-    </button>
+    </Button>
   );
 }

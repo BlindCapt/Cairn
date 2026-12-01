@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { toLocalISODate } from '@/shared/lib/dates';
 import { createSupabaseMock, fakeSession } from '@/test/mockSupabase';
@@ -39,13 +39,80 @@ describe('router, signed in', () => {
 
   it.each([
     ['/', 'Aujourd’hui'],
-    ['/week', 'Semaine'],
     ['/capture', 'Capture'],
     ['/profiles', 'Profils'],
     ['/items', 'Items'],
-  ])('renders %s', async (path, title) => {
+    ['/settings', 'Réglages'],
+  ])('renders %s with its title', async (path, title) => {
     renderAt(path);
     expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument();
+    expect(document.title).toBe(`${title} · Cairn`);
+  });
+
+  it.each(['/', '/capture', '/profiles', '/items'])(
+    'shows a clean empty state on %s',
+    async (path) => {
+      renderAt(path);
+      await screen.findByRole('heading', { level: 1 });
+      expect(screen.getByRole('main')).not.toBeEmptyDOMElement();
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    },
+  );
+
+  it('shows 4 tabs, without Week until v0.2', async () => {
+    renderAt('/');
+    const nav = await screen.findByRole('navigation', { name: 'Navigation principale' });
+    const links = within(nav).getAllByRole('link');
+    expect(links.map((link) => link.textContent)).toEqual([
+      'Aujourd’hui',
+      'Capture',
+      'Profils',
+      'Items',
+    ]);
+    expect(within(nav).getByRole('link', { name: 'Aujourd’hui' })).toHaveAttribute(
+      'aria-current',
+      'page',
+    );
+  });
+
+  it('navigates between tabs', async () => {
+    const router = renderAt('/');
+    const nav = await screen.findByRole('navigation', { name: 'Navigation principale' });
+    fireEvent.click(within(nav).getByRole('link', { name: 'Items' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Items' })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/items');
+  });
+
+  it('redirects the hidden Week screen to Today', async () => {
+    const router = renderAt('/week');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Aujourd’hui' }),
+    ).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/');
+  });
+
+  it('opens Settings from the header, and comes back', async () => {
+    const router = renderAt('/capture');
+    fireEvent.click(await screen.findByRole('link', { name: 'Réglages' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Réglages' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Retour' }));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Capture' })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/capture');
+  });
+
+  it('goes to Today when "Retour" is used on a directly opened Settings screen', async () => {
+    const router = renderAt('/settings');
+    fireEvent.click(await screen.findByRole('button', { name: 'Retour' }));
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Aujourd’hui' }),
+    ).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/');
+  });
+
+  it('shows the account email and the app version in Settings', async () => {
+    renderAt('/settings');
+    expect(await screen.findByText('test@example.com')).toBeInTheDocument();
+    expect(screen.getByText('Version de l’app')).toBeInTheDocument();
   });
 
   it('redirects /login to Today', async () => {
@@ -65,8 +132,8 @@ describe('router, signed in', () => {
     });
   });
 
-  it('signs out and goes back to /login', async () => {
-    const router = renderAt('/capture');
+  it('signs out from Settings and goes back to /login', async () => {
+    const router = renderAt('/settings');
     fireEvent.click(await screen.findByRole('button', { name: 'Se déconnecter' }));
     expect(await screen.findByRole('heading', { level: 1, name: 'Connexion' })).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/login');
@@ -75,7 +142,7 @@ describe('router, signed in', () => {
 });
 
 describe('router, signed out', () => {
-  it.each(['/', '/week', '/capture', '/profiles', '/items', '/unknown'])(
+  it.each(['/', '/week', '/capture', '/profiles', '/items', '/settings', '/unknown'])(
     'redirects %s to /login',
     async (path) => {
       const router = renderAt(path);
