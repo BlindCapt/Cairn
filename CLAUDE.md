@@ -4,7 +4,17 @@ PWA de productivité perso, open source, pour tenir une journée **sans pression
 On s'appuie sur des **repères** plutôt que sur des horaires.
 L'utilisateur compose ses journées à partir d'une bibliothèque d'items et de profils de journée.
 
-Lire `docs/product-spec.md` ; maquettes dans `docs/mockups/` (fonctionnalités, pas le style).
+Lire `docs/product-spec.md` ; maquettes dans `docs/mockups/` (fonctionnalités, pas le style ; locales, hors du dépôt).
+
+## Documentation
+
+- `docs/product-spec.md` : le produit (le *quoi* et le *pourquoi*).
+- `docs/mvp-plan.md` : plan de la v0.1, lots, règles métier, tests.
+- `docs/architecture.md` : décisions techniques.
+- `docs/progress.md` : avancement et **prochaine étape précise** (à lire en premier pour reprendre).
+- `docs/decisions.md` : décisions prises en cours de route.
+- `docs/backlog.md` : idées, bugs mineurs et dette hors du lot en cours.
+- `docs/lots/lot-<n>.md` : récapitulatif de chaque lot.
 
 ## Produit
 
