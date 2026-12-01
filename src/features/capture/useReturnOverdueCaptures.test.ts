@@ -42,3 +42,18 @@ describe('useReturnOverdueCaptures', () => {
     warn.mockRestore();
   });
 });
+
+describe('useReturnOverdueCaptures and the Capture list', () => {
+  it('refreshes the captures when tasks came back', async () => {
+    const { createTestQueryClient } = await import('@/test/queryWrapper');
+    const client = createTestQueryClient();
+    client.setQueryData(['captures', 'list', '2026-12-01'], []);
+    returnOverdueCaptures.mockResolvedValueOnce(2);
+    renderHook(() => useReturnOverdueCaptures('user-1', '2026-12-01'), {
+      wrapper: createWrapper(client),
+    });
+    await waitFor(() =>
+      expect(client.getQueryState(['captures', 'list', '2026-12-01'])?.isInvalidated).toBe(true),
+    );
+  });
+});
