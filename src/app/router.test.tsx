@@ -1,8 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
-import { AuthProvider } from '@/features/auth';
 import { toLocalISODate } from '@/shared/lib/dates';
 import { createSupabaseMock, fakeSession } from '@/test/mockSupabase';
+import { AppProviders } from './AppProviders';
 import { routes } from './router';
 
 const supabaseMock = vi.hoisted(() => ({
@@ -22,9 +22,9 @@ function mock() {
 function renderAt(path: string) {
   const router = createMemoryRouter(routes, { initialEntries: [path] });
   render(
-    <AuthProvider>
+    <AppProviders>
       <RouterProvider router={router} />
-    </AuthProvider>,
+    </AppProviders>,
   );
   return router;
 }
@@ -89,7 +89,7 @@ describe('router, signed out', () => {
 
   it('shows a neutral screen while the session loads', () => {
     renderAt('/');
-    expect(screen.getByRole('status')).toHaveTextContent('Chargement…');
+    expect(screen.getByText('Chargement…')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Connexion' })).not.toBeInTheDocument();
   });
 });

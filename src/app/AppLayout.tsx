@@ -1,12 +1,14 @@
 import { NavLink, Outlet } from 'react-router';
 import { SignOutButton, useAuth } from '@/features/auth';
 import { useReturnOverdueCaptures } from '@/features/capture';
+import { useToday } from '@/shared/hooks';
 import { navEntries } from './routes';
 import styles from './AppLayout.module.css';
 
 export function AppLayout() {
   const { user } = useAuth();
-  useReturnOverdueCaptures(user?.id);
+  const today = useToday();
+  useReturnOverdueCaptures(user?.id, today);
 
   return (
     <div className={styles.shell}>
