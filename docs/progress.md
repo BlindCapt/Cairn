@@ -12,13 +12,13 @@ Lot 3 — Profils et semaine type · branche `feat/lot-3-profiles` (créée depu
 
 ### Étapes
 
-- [ ] 1. Domaine des profils (`features/profiles/domain.ts`) : positions espacées (ajout, montée, descente, renumérotation), profil du jour (§6.1), compteurs minimum / bonus, résumés, jours de la semaine, validation du nom et du repère.
-- [ ] 2. Accès aux données et hooks : profils, liens profil ↔ item, semaine type (mises à jour optimistes).
-- [ ] 3. Écran Profils : liste (couleur, compteurs), création (nom, couleur, « Utiliser ce profil tous les jours » pour le premier), semaine type (7 jours, profil ou « Aucun »), 4 états. Composant `SelectField` partagé.
-- [ ] 4. Écran d'édition d'un profil : nom et couleur, items du profil (niveau, repère, Monter / Descendre, Retirer avec « Annuler », Modifier l'item), suppression du profil avec les jours concernés.
-- [ ] 5. Feuille « Ajouter » : depuis la bibliothèque (en bonus, en fin, sans repère) et « Nouvel item » (formulaire du Lot 2 + niveau + repère).
-- [ ] 6. Démarrage rapide (3 étapes) sur Aujourd'hui tant que la configuration est incomplète.
-- [ ] 7. Relecture, documentation, récapitulatif `docs/lots/lot-3.md`.
+- [x] 1. Domaine des profils (`features/profiles/domain.ts`) : positions espacées (ajout, montée, descente, renumérotation), profil du jour (§6.1), compteurs minimum / bonus, résumés, jours de la semaine, validation du nom et du repère.
+- [x] 2. Accès aux données et hooks : profils, liens profil ↔ item, semaine type (mises à jour optimistes).
+- [x] 3. Écran Profils : liste (couleur, compteurs), création (nom, couleur, « Utiliser ce profil tous les jours » pour le premier), semaine type (7 jours, profil ou « Aucun »), 4 états. Composant `SelectField` partagé.
+- [x] 4. Écran d'édition d'un profil : nom et couleur, items du profil (niveau, repère, Monter / Descendre, Retirer avec « Annuler », Modifier l'item), suppression du profil avec les jours concernés.
+- [x] 5. Feuille « Ajouter » : depuis la bibliothèque (en bonus, en fin, sans repère) et « Nouvel item » (formulaire du Lot 2 + niveau + repère).
+- [x] 6. Démarrage rapide (3 étapes) sur Aujourd'hui tant que la configuration est incomplète.
+- [x] 7. Relecture, documentation, récapitulatif `docs/lots/lot-3.md`.
 
 ### Critères d'acceptation
 
@@ -30,7 +30,7 @@ Lot 3 — Profils et semaine type · branche `feat/lot-3-profiles` (créée depu
 
 ### Prochaine étape précise
 
-Étape 1 : écrire `src/features/profiles/domain.ts` et ses tests.
+Lot 3 livré (récap `docs/lots/lot-3.md`, recette en attente). Démarrer le Lot 4 (Aujourd'hui : tâches, jauge, notes) sur `feat/lot-4-today`, créée depuis `feat/lot-3-profiles` (D-012).
 
 ### Points en suspens
 
@@ -38,6 +38,7 @@ Lot 3 — Profils et semaine type · branche `feat/lot-3-profiles` (créée depu
 
 ## Lots terminés
 
+- Lot 3 — Profils et semaine type — livré le 2026-12-01, recette en attente — voir docs/lots/lot-3.md
 - Lot 2 — Items — livré le 2026-12-01, recette en attente — voir docs/lots/lot-2.md
 - Lot 1 — Fondations applicatives et shell — terminé le 2026-12-01 — voir docs/lots/lot-1.md
 - Lot 0 — Socle — fait avant le 2026-12-01 (connexion, routes protégées, PWA, Vercel).

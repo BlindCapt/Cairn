@@ -76,3 +76,23 @@ Contexte : changement de type interdit si l'item a un historique. · Décision :
 ## D-018 — Suppression définitive toujours confirmée (2026-12-01, Lot 2)
 
 Contexte : §3.1 (confirmation pour les actions rares et lourdes, « Annuler » pour les fréquentes). · Décision : supprimer passe par une confirmation qui nomme les profils concernés (ou propose d'archiver si l'item a un historique) ; archiver et restaurer utilisent un toast « Annuler ». · Raison : la suppression est irréversible, l'archivage ne l'est pas. · Réversible : oui.
+
+## D-019 — Édition d'un profil : nom et couleur avec « Enregistrer », réglages d'items enregistrés aussitôt (2026-12-01, Lot 3)
+
+Contexte : la maquette d'édition montre un bouton « Enregistrer », et le plan demande des retours immédiats. · Décision : écran `/profiles/:id`. Le nom et la couleur s'enregistrent avec « Enregistrer » (désactivé tant que rien ne change). Niveau, ordre et retrait s'enregistrent aussitôt (optimiste, avec retour arrière) ; le repère s'enregistre en quittant le champ (ou Entrée). Retirer un item propose « Annuler » ; supprimer le profil demande une confirmation qui nomme les jours concernés. · Raison : un formulaire pour ce qui se tape, un tap pour ce qui se règle. · Réversible : oui.
+
+## D-020 — Création d'un profil puis ouverture de son édition (2026-12-01, Lot 3)
+
+Contexte : « Créer » un profil, puis le composer. · Décision : « Nouveau » ouvre une feuille (nom, couleur — la première couleur de la palette non utilisée —, et pour le premier profil seulement, « Utiliser ce profil tous les jours » coché par défaut), puis ouvre l'écran d'édition du profil créé. · Raison : démarrage rapide en moins de 2 minutes. · Réversible : oui.
+
+## D-021 — Démarrage rapide sur Aujourd'hui tant que la configuration est incomplète (2026-12-01, Lot 3)
+
+Contexte : « un état vide guidé en 3 étapes » au premier lancement. · Décision : Aujourd'hui affiche le guide (items, profil, semaine type) tant qu'il manque un item actif, un profil ou un jour assigné ; chaque étape a un statut écrit (« Fait » / « À faire ») et seule l'étape suivante a un lien. · Raison : Aujourd'hui est l'écran d'accueil ; le guide reste utile entre deux étapes. · Réversible : oui.
+
+## D-022 — Semaine type avec le sélecteur natif (2026-12-01, Lot 3)
+
+Contexte : 7 lignes avec un sélecteur de profil ou « Aucun ». · Décision : `SelectField` (select natif, composant partagé), enregistrement immédiat et optimiste ; « Aucun » supprime la ligne de `week_schedule`. Une pastille de la couleur du profil accompagne chaque jour (le nom reste écrit). · Raison : le sélecteur du téléphone est le plus accessible. · Réversible : oui.
+
+## D-023 — Items archivés visibles dans l'édition d'un profil (2026-12-01, Lot 3)
+
+Contexte : un item archivé reste lié à ses profils, mais est ignoré dans Aujourd'hui (§6.1). · Décision : il reste affiché dans l'édition du profil avec un badge « Archivé » et une explication, pour pouvoir le retirer ; il ne compte pas dans les compteurs ni dans la liste « Depuis la bibliothèque ». · Raison : pas de lien invisible. · Réversible : oui.
