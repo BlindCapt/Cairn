@@ -29,7 +29,7 @@ On compose maintenant ses journées : des profils (nom, couleur) qui rassemblent
 
 ## Tests
 
-- **79 tests ajoutés** (351 au total) + **4 vérifications SQL** (52 au total).
+- **56 tests ajoutés** (328 au total) + **4 vérifications SQL** (52 au total).
 - Couverts : positions (montée, descente, haut, bas, bords, renumérotation sans place ou avec collisions, 30 déplacements successifs sans doublon), profil du jour (exception, semaine type, aucun, autre date), jours concernés et messages, compteurs sans archivés, résumés, noms et repères ; optimisme et retour arrière (ordre, retrait, semaine type) ; écran Profils (liste et compteurs, état vide, premier profil « tous les jours », doublon, nom obligatoire, semaine type et « Aucun », erreur + Réessayer) ; édition (réglages par profil pour un même item, niveau, repère normalisé, ordre conservé côté serveur, retrait + Annuler, ajout depuis la bibliothèque en bonus / fin / sans repère, nouvel item avec niveau et repère, renommer / recolorer, suppression avec jours nommés puis retour à la liste, profil vide, profil introuvable) ; démarrage rapide.
 - **Non couvert automatiquement** : rendu visuel, sélecteur natif sur téléphone, durée réelle du démarrage rapide.
 
