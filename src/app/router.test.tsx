@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { toLocalISODate } from '@/shared/lib/dates';
 import { createSupabaseMock, fakeSession } from '@/test/mockSupabase';
@@ -32,7 +32,10 @@ function renderAt(path: string) {
 beforeEach(() => {
   vi.clearAllMocks();
   mock().setSession(null);
+  mock().setSessionError(null);
 });
+
+const offlineError = { name: 'AuthRetryableFetchError', message: 'Failed to fetch', status: 0 };
 
 describe('router, signed in', () => {
   beforeEach(() => mock().setSession(fakeSession));
@@ -138,6 +141,66 @@ describe('router, signed in', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Connexion' })).toBeInTheDocument();
     expect(router.state.location.pathname).toBe('/login');
     expect(mock().client.auth.signOut).toHaveBeenCalledWith({ scope: 'local' });
+  });
+});
+
+describe('edge cases', () => {
+  afterEach(() => vi.restoreAllMocks());
+
+  it('goes back to /login cleanly when the session expires during use', async () => {
+    mock().setSession(fakeSession);
+    const router = renderAt('/items');
+    await screen.findByRole('heading', { level: 1, name: 'Items' });
+    act(() => mock().emit('SIGNED_OUT', null));
+    expect(await screen.findByRole('heading', { level: 1, name: 'Connexion' })).toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/login');
+  });
+
+  it('shows a calm screen with "Réessayer" when offline at startup, not the login page', async () => {
+    mock().setSession(fakeSession);
+    mock().setSessionError(offlineError);
+    const router = renderAt('/');
+    expect(await screen.findByRole('alert')).toHaveTextContent('Pas de connexion pour l’instant');
+    expect(screen.queryByRole('heading', { name: 'Connexion' })).not.toBeInTheDocument();
+    expect(router.state.location.pathname).toBe('/');
+
+    // Network back: "Réessayer" restores the session.
+    mock().setSessionError(null);
+    fireEvent.click(screen.getByRole('button', { name: 'Réessayer' }));
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Aujourd’hui' }),
+    ).toBeInTheDocument();
+  });
+
+  it('retries on its own when the network comes back', async () => {
+    mock().setSession(fakeSession);
+    mock().setSessionError(offlineError);
+    renderAt('/');
+    await screen.findByRole('alert');
+    mock().setSessionError(null);
+    act(() => {
+      window.dispatchEvent(new Event('online'));
+    });
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Aujourd’hui' }),
+    ).toBeInTheDocument();
+  });
+
+  it('shows a calm offline notice when the network drops, without crashing', async () => {
+    mock().setSession(fakeSession);
+    renderAt('/');
+    await screen.findByRole('heading', { level: 1, name: 'Aujourd’hui' });
+    const onLine = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
+    act(() => {
+      window.dispatchEvent(new Event('offline'));
+    });
+    expect(screen.getByText(/Hors connexion/)).toBeInTheDocument();
+    onLine.mockReturnValue(true);
+    act(() => {
+      window.dispatchEvent(new Event('online'));
+    });
+    expect(screen.queryByText(/Hors connexion/)).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Aujourd’hui' })).toBeInTheDocument();
   });
 });
 

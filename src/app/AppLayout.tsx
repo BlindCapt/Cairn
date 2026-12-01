@@ -12,6 +12,7 @@ import {
   SettingsIcon,
   TodayIcon,
 } from '@/shared/ui';
+import { OfflineBanner } from './OfflineBanner';
 import { isRouteHandle, paths } from './routes';
 import styles from './AppLayout.module.css';
 
@@ -69,6 +70,7 @@ export function AppLayout() {
             </Link>
           )}
         </header>
+        <OfflineBanner />
         <main className={styles.main}>
           <Outlet />
         </main>
