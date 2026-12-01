@@ -1,0 +1,73 @@
+.row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) 0;
+  cursor: pointer;
+}
+
+/* The native input stays in the accessibility tree and keeps keyboard support. */
+.input {
+  position: absolute;
+  opacity: 0;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  margin: 0;
+}
+
+.box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--checkbox-size);
+  height: var(--checkbox-size);
+  border: var(--border-width-strong) solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-surface);
+  color: var(--color-on-accent);
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.check {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  visibility: hidden;
+}
+
+.input:checked + .box {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.input:checked + .box .check {
+  visibility: visible;
+}
+
+.input:focus-visible + .box {
+  outline: var(--border-width-strong) solid var(--color-focus);
+  outline-offset: var(--border-width-strong);
+}
+
+.input:disabled + .box {
+  opacity: var(--opacity-disabled);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.label {
+  color: var(--color-text);
+}
+
+.description {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}

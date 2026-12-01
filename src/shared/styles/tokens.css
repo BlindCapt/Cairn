@@ -69,9 +69,42 @@
   --shadow-md: 0 2px 8px rgb(31 35 40 / 0.1);
   --shadow-lg: 0 8px 24px rgb(31 35 40 / 0.12);
 
+  /* Overlays */
+  --color-overlay: rgb(31 35 40 / 0.4); /* behind sheets and dialogs */
+  --color-toast-bg: #1f2328;
+  --color-toast-text: #ffffff; /* 14.6:1 on toast bg */
+  --color-toast-action: #b9d6d9; /* 10.9:1 on toast bg */
+
   /* Layout & interaction */
   --touch-target-min: 44px;
-  --content-max-width: 48rem;
+  --content-max-width: 48rem; /* ~720 px content column on desktop */
+  --text-max-width: 32rem;
   --nav-height: 4rem;
+  --header-height: 3.5rem;
+  --fab-size: 3.5rem;
+  --sheet-max-height: 85dvh;
+  --dialog-max-width: 26rem;
+  --icon-size: 1.5rem;
+  --icon-size-sm: 1.25rem;
+  --checkbox-size: 1.5rem;
+  --swatch-size: 2.25rem;
+  --number-input-width: 6rem;
+  --opacity-disabled: 0.6;
+  --border-width: 1px;
+  --border-width-strong: 2px;
   --transition-fast: 120ms ease-out;
+  --transition-base: 200ms ease-out;
+  --pulse-duration: 1.6s;
+
+  /* Stacking order */
+  --z-nav: 10;
+  --z-fab: 20;
+  --z-toast: 40;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --transition-fast: 0ms;
+    --transition-base: 0ms;
+  }
 }

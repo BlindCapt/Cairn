@@ -1,0 +1,67 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: var(--touch-target-min);
+  min-width: var(--touch-target-min);
+  padding: var(--space-2) var(--space-4);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-md);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  text-align: center;
+  transition:
+    background-color var(--transition-fast),
+    border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: var(--opacity-disabled);
+}
+
+.primary {
+  background-color: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.primary:hover:not(:disabled) {
+  background-color: var(--color-accent-hover);
+}
+
+.secondary {
+  background-color: var(--color-surface);
+  border-color: var(--color-border-strong);
+  color: var(--color-text);
+}
+
+.secondary:hover:not(:disabled) {
+  background-color: var(--color-surface-muted);
+}
+
+.quiet {
+  background-color: transparent;
+  color: var(--color-accent);
+}
+
+.quiet:hover:not(:disabled) {
+  background-color: var(--color-accent-soft);
+}
+
+/* Destructive actions: a calm amber-brown, never red ("no pressure"). */
+.danger {
+  background-color: var(--color-attention-soft);
+  border-color: var(--color-attention);
+  color: var(--color-attention);
+}
+
+.danger:hover:not(:disabled) {
+  background-color: var(--color-surface-muted);
+}
+
+.fullWidth {
+  width: 100%;
+}
