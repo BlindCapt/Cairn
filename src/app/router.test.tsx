@@ -86,6 +86,16 @@ describe('router, signed in', () => {
     expect(router.state.location.pathname).toBe('/items');
   });
 
+  it('shows the quick capture button on Today, Profiles and Items, not on Capture', async () => {
+    const router = renderAt('/');
+    fireEvent.click(await screen.findByRole('button', { name: 'Capture rapide' }));
+    expect(screen.getByRole('dialog', { name: 'Capture rapide' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Fermer' }));
+    await act(() => router.navigate('/capture'));
+    await screen.findByRole('heading', { level: 1, name: 'Capture' });
+    expect(screen.queryByRole('button', { name: 'Capture rapide' })).not.toBeInTheDocument();
+  });
+
   it('redirects the hidden Week screen to Today', async () => {
     const router = renderAt('/week');
     expect(

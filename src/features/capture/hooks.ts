@@ -21,7 +21,7 @@ export function useInboxCount(day: string): number {
 export function useCreateCapture(day: string) {
   const client = useQueryClient();
   return useMutation({
-    mutationFn: createCapture,
+    mutationFn: (text: string) => createCapture(text),
     onSuccess: (capture) => {
       client.setQueryData<Capture[]>(captureKeys.list(day), (rows) => [...(rows ?? []), capture]);
       void client.invalidateQueries({ queryKey: captureKeys.all });
@@ -60,7 +60,7 @@ export function useDeleteCapture(day: string) {
   const client = useQueryClient();
   const key = captureKeys.list(day);
   return useMutation<undefined, unknown, string, Snapshot>({
-    mutationFn: deleteCapture,
+    mutationFn: (id) => deleteCapture(id),
     onMutate: async (id) => {
       await client.cancelQueries({ queryKey: key });
       const previous = client.getQueryData<Capture[]>(key);

@@ -18,6 +18,8 @@ export interface RouteHandle {
   title: string;
   /** Secondary screen: the header shows "Retour" instead of the settings link. */
   secondary?: boolean;
+  /** Shows the floating quick capture button. */
+  fab?: boolean;
 }
 
 export function isRouteHandle(value: unknown): value is RouteHandle {

@@ -20,15 +20,27 @@ export const routes: RouteObject[] = [
       {
         element: <AppLayout />,
         children: [
-          { path: paths.today, element: <TodayPage />, handle: handle({ title: 'Aujourd’hui' }) },
+          {
+            path: paths.today,
+            element: <TodayPage />,
+            handle: handle({ title: 'Aujourd’hui', fab: true }),
+          },
           { path: paths.capture, element: <CapturePage />, handle: handle({ title: 'Capture' }) },
-          { path: paths.profiles, element: <ProfilesPage />, handle: handle({ title: 'Profils' }) },
+          {
+            path: paths.profiles,
+            element: <ProfilesPage />,
+            handle: handle({ title: 'Profils', fab: true }),
+          },
           {
             path: paths.profile,
             element: <ProfileEditPage />,
             handle: handle({ title: 'Profil', secondary: true }),
           },
-          { path: paths.items, element: <ItemsPage />, handle: handle({ title: 'Items' }) },
+          {
+            path: paths.items,
+            element: <ItemsPage />,
+            handle: handle({ title: 'Items', fab: true }),
+          },
           {
             path: paths.archivedItems,
             element: <ArchivedItemsPage />,

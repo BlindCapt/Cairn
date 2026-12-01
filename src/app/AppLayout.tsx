@@ -1,11 +1,12 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, NavLink, Outlet, useLocation, useMatches, useNavigate } from 'react-router';
 import { useAuth } from '@/features/auth';
-import { useReturnOverdueCaptures } from '@/features/capture';
+import { QuickCaptureSheet, useInboxCount, useReturnOverdueCaptures } from '@/features/capture';
 import { useToday } from '@/shared/hooks';
 import {
   BackIcon,
   CaptureIcon,
+  Fab,
   IconButton,
   ItemsIcon,
   ProfilesIcon,
@@ -38,6 +39,8 @@ export function AppLayout() {
   const today = useToday();
   useReturnOverdueCaptures(user?.id, today);
 
+  const inboxCount = useInboxCount(today);
+  const [quickCapture, setQuickCapture] = useState(false);
   const handle = useRouteHandle();
   const title = handle?.title ?? 'Cairn';
   const location = useLocation();
@@ -90,12 +93,22 @@ export function AppLayout() {
                 }
               >
                 <Icon />
-                <span>{label}</span>
+                <span>
+                  {label}
+                  {to === paths.capture && inboxCount > 0 && (
+                    <>
+                      <span aria-hidden="true"> · {inboxCount}</span>
+                      <span className="sr-only">, {inboxCount} à trier</span>
+                    </>
+                  )}
+                </span>
               </NavLink>
             </li>
           ))}
         </ul>
       </nav>
+      {handle?.fab && <Fab label="Capture rapide" onClick={() => setQuickCapture(true)} />}
+      <QuickCaptureSheet open={quickCapture} onClose={() => setQuickCapture(false)} />
     </div>
   );
 }
