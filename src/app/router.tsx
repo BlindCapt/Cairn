@@ -3,32 +3,47 @@ import { LoginPage, RequireAuth, RequireGuest } from '@/features/auth';
 import { CapturePage } from '@/features/capture';
 import { ItemsPage } from '@/features/items';
 import { ProfilesPage } from '@/features/profiles';
+import { ComponentsPage, SettingsPage } from '@/features/settings';
 import { TodayPage } from '@/features/today';
-import { WeekPage } from '@/features/week';
 import { AppLayout } from './AppLayout';
-import { paths } from './routes';
+import { AppErrorFallback } from './ErrorBoundary';
+import { paths, type RouteHandle } from './routes';
+
+const handle = (value: RouteHandle) => value;
 
 export const routes: RouteObject[] = [
   {
     // Every app screen requires a session.
     element: <RequireAuth redirectTo={paths.login} />,
+    errorElement: <AppErrorFallback />,
     children: [
       {
         element: <AppLayout />,
         children: [
-          { path: paths.today, element: <TodayPage /> },
-          { path: paths.week, element: <WeekPage /> },
-          { path: paths.capture, element: <CapturePage /> },
-          { path: paths.profiles, element: <ProfilesPage /> },
-          { path: paths.items, element: <ItemsPage /> },
+          { path: paths.today, element: <TodayPage />, handle: handle({ title: 'Aujourd’hui' }) },
+          { path: paths.capture, element: <CapturePage />, handle: handle({ title: 'Capture' }) },
+          { path: paths.profiles, element: <ProfilesPage />, handle: handle({ title: 'Profils' }) },
+          { path: paths.items, element: <ItemsPage />, handle: handle({ title: 'Items' }) },
+          {
+            path: paths.settings,
+            element: <SettingsPage />,
+            handle: handle({ title: 'Réglages', secondary: true }),
+          },
+          {
+            path: paths.components,
+            element: <ComponentsPage />,
+            handle: handle({ title: 'Composants', secondary: true }),
+          },
         ],
       },
     ],
   },
   {
     element: <RequireGuest redirectTo={paths.today} />,
+    errorElement: <AppErrorFallback />,
     children: [{ path: paths.login, element: <LoginPage /> }],
   },
+  // Unknown paths, including the Week screen hidden until v0.2.
   { path: '*', element: <Navigate to={paths.today} replace /> },
 ];
 

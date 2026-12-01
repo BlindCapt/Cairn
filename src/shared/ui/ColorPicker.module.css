@@ -1,0 +1,66 @@
+.fieldset {
+  min-width: 0;
+  padding: 0;
+  border: none;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: var(--space-1);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+}
+
+.option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
+  cursor: pointer;
+}
+
+.input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+}
+
+.swatch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--swatch-size);
+  height: var(--swatch-size);
+  border-radius: var(--radius-full);
+  color: var(--color-on-accent);
+}
+
+.check {
+  width: var(--icon-size-sm);
+  height: var(--icon-size-sm);
+  visibility: hidden;
+}
+
+.input:checked + .swatch {
+  box-shadow:
+    0 0 0 var(--border-width-strong) var(--color-surface),
+    0 0 0 calc(var(--border-width-strong) * 2) var(--color-text);
+}
+
+.input:checked + .swatch .check {
+  visibility: visible;
+}
+
+.input:focus-visible + .swatch {
+  outline: var(--border-width-strong) solid var(--color-focus);
+  outline-offset: calc(var(--border-width-strong) * 3);
+}

@@ -1,0 +1,65 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.labelRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.label {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text);
+}
+
+.aside {
+  font-size: var(--font-size-xs);
+  color: var(--color-text-secondary);
+}
+
+.hint {
+  font-size: var(--font-size-sm);
+  color: var(--color-text-secondary);
+}
+
+.error {
+  font-size: var(--font-size-sm);
+  color: var(--color-attention);
+}
+
+/* Shared by text inputs, text areas and number inputs. */
+.control {
+  width: 100%;
+  min-height: var(--touch-target-min);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--color-surface);
+  border: var(--border-width) solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-md); /* >= 16 px: no zoom on focus on mobile */
+  line-height: var(--line-height-base);
+  transition: border-color var(--transition-fast);
+}
+
+.control:focus-visible {
+  border-color: var(--color-focus);
+}
+
+.control[aria-invalid='true'] {
+  border-color: var(--color-attention);
+  border-width: var(--border-width-strong);
+}
+
+.control:disabled {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+}
+
+.textarea {
+  resize: vertical;
+}

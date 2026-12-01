@@ -1,34 +1,96 @@
-import { NavLink, Outlet } from 'react-router';
-import { SignOutButton, useAuth } from '@/features/auth';
+import { useEffect } from 'react';
+import { Link, NavLink, Outlet, useLocation, useMatches, useNavigate } from 'react-router';
+import { useAuth } from '@/features/auth';
 import { useReturnOverdueCaptures } from '@/features/capture';
-import { navEntries } from './routes';
+import { useToday } from '@/shared/hooks';
+import {
+  BackIcon,
+  CaptureIcon,
+  IconButton,
+  ItemsIcon,
+  ProfilesIcon,
+  SettingsIcon,
+  TodayIcon,
+} from '@/shared/ui';
+import { OfflineBanner } from './OfflineBanner';
+import { isRouteHandle, paths } from './routes';
 import styles from './AppLayout.module.css';
+
+/** Main navigation, in display order. The Week tab comes back in v0.2. */
+const navEntries = [
+  { to: paths.today, label: 'Aujourd’hui', Icon: TodayIcon },
+  { to: paths.capture, label: 'Capture', Icon: CaptureIcon },
+  { to: paths.profiles, label: 'Profils', Icon: ProfilesIcon },
+  { to: paths.items, label: 'Items', Icon: ItemsIcon },
+] as const;
+
+function useRouteHandle() {
+  const matches = useMatches();
+  for (let index = matches.length - 1; index >= 0; index -= 1) {
+    const handle = matches[index]?.handle;
+    if (isRouteHandle(handle)) return handle;
+  }
+  return null;
+}
 
 export function AppLayout() {
   const { user } = useAuth();
-  useReturnOverdueCaptures(user?.id);
+  const today = useToday();
+  useReturnOverdueCaptures(user?.id, today);
+
+  const handle = useRouteHandle();
+  const title = handle?.title ?? 'Cairn';
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    document.title = handle ? `${handle.title} · Cairn` : 'Cairn';
+    return () => {
+      document.title = 'Cairn';
+    };
+  }, [handle]);
+
+  function goBack() {
+    // Opened directly (no previous page in the app): go to Today rather than leave the app.
+    if (location.key === 'default') navigate(paths.today);
+    else navigate(-1);
+  }
 
   return (
     <div className={styles.shell}>
-      <main className={styles.main}>
-        {/* Temporary: moves to the settings screen later. */}
-        <div className={styles.accountBar}>
-          <SignOutButton />
-        </div>
-        <Outlet />
-      </main>
+      <div className={styles.content}>
+        <header className={styles.header}>
+          {handle?.secondary && <IconButton label="Retour" icon={<BackIcon />} onClick={goBack} />}
+          <h1 className={styles.title}>{title}</h1>
+          {!handle?.secondary && (
+            <Link
+              to={paths.settings}
+              className={styles.headerLink}
+              aria-label="Réglages"
+              title="Réglages"
+            >
+              <SettingsIcon />
+            </Link>
+          )}
+        </header>
+        <OfflineBanner />
+        <main className={styles.main}>
+          <Outlet />
+        </main>
+      </div>
       <nav className={styles.nav} aria-label="Navigation principale">
         <ul className={styles.navList} role="list">
-          {navEntries.map((entry) => (
-            <li key={entry.to}>
+          {navEntries.map(({ to, label, Icon }) => (
+            <li key={to} className={styles.navItem}>
               <NavLink
-                to={entry.to}
+                to={to}
                 end
                 className={({ isActive }) =>
                   isActive ? `${styles.navLink} ${styles.navLinkActive}` : styles.navLink
                 }
               >
-                {entry.label}
+                <Icon />
+                <span>{label}</span>
               </NavLink>
             </li>
           ))}

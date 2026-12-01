@@ -8,11 +8,16 @@ import { vi } from 'vitest';
  */
 export function createSupabaseMock() {
   let session: Session | null = null;
+  let sessionError: unknown = null;
   const listeners = new Set<(event: string, session: Session | null) => void>();
 
   const client = {
     auth: {
-      getSession: vi.fn(async () => ({ data: { session }, error: null })),
+      getSession: vi.fn(async () =>
+        sessionError
+          ? { data: { session: null }, error: sessionError }
+          : { data: { session }, error: null },
+      ),
       onAuthStateChange: vi.fn((callback: (event: string, session: Session | null) => void) => {
         listeners.add(callback);
         return { data: { subscription: { unsubscribe: () => listeners.delete(callback) } } };
@@ -32,6 +37,15 @@ export function createSupabaseMock() {
     /** Sets the session returned by `getSession()` (call before rendering). */
     setSession(next: Session | null) {
       session = next;
+    },
+    /** Makes `getSession()` fail (e.g. offline with an expired token), or succeed again with null. */
+    setSessionError(error: unknown) {
+      sessionError = error;
+    },
+    /** Emits an auth event to the `onAuthStateChange` listeners (e.g. `SIGNED_OUT`). */
+    emit(event: string, next: Session | null) {
+      session = next;
+      listeners.forEach((listener) => listener(event, next));
     },
   };
 }

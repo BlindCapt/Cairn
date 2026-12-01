@@ -1,0 +1,40 @@
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-width) solid transparent;
+  border-radius: var(--radius-full);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-tight);
+  white-space: nowrap;
+}
+
+.neutral {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text-secondary);
+}
+
+.accent {
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}
+
+.attention {
+  background-color: var(--color-attention-soft);
+  color: var(--color-attention);
+}
+
+.interactive {
+  min-height: var(--touch-target-min);
+  padding-inline: var(--space-3);
+  font-size: var(--font-size-sm);
+  border-color: var(--color-border);
+}
+
+.selected {
+  border-color: var(--color-accent);
+  background-color: var(--color-accent-soft);
+  color: var(--color-accent);
+}

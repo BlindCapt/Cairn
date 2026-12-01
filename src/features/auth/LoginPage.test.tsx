@@ -23,6 +23,8 @@ function renderLogin(overrides: Partial<AuthContextValue> = {}) {
     user: null,
     loading: false,
     linkError: null,
+    startupError: null,
+    retry: vi.fn(),
     signOut: vi.fn(),
     ...overrides,
   };

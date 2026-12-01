@@ -36,15 +36,15 @@ Lire `docs/product-spec.md` ; maquettes dans `docs/mockups/` (fonctionnalités, 
 
 ## Stack et commandes
 
-React + Vite + TypeScript strict, `vite-plugin-pwa`, `react-router`, Supabase (Postgres + Auth lien magique), CSS Modules, ESLint + Prettier, Vitest + Testing Library. npm, Node `^22.22.2 || >=24.15`.
+React + Vite + TypeScript strict, `vite-plugin-pwa`, `react-router`, Supabase (Postgres + Auth lien magique), TanStack Query, CSS Modules, ESLint + Prettier, Vitest + Testing Library. npm, Node `^22.22.2 || >=24.15`.
 
-`npm run dev` · `build` · `preview` · `lint` · `format` · `typecheck` · `test` · `db:types` (utilise l'ID du projet Supabase défini dans `package.json` ; `npx supabase login` la première fois).
+`npm run dev` · `build` · `preview` · `lint` · `format` · `typecheck` · `test` · `test:sql` (tests SQL, Docker) · `db:types` (utilise l'ID du projet Supabase défini dans `package.json` ; `npx supabase login` la première fois).
 
 ## Architecture
 
 - `src/app/` : entrée, routeur, providers, layout + nav.
-- `src/features/<today|week|capture|profiles|items|blocks|auth>/` : tout ce qui est propre à une fonctionnalité (pages, composants, requêtes Supabase). API publique via `index.ts`.
-- `src/shared/` : `ui/` (composants génériques), `lib/` (`supabase.ts`, `dates.ts`), `hooks/`, `styles/`. Ne dépend jamais de `features/`.
+- `src/features/<today|week|capture|profiles|items|blocks|auth|settings>/` : tout ce qui est propre à une fonctionnalité (pages, composants, requêtes Supabase dans `api.ts`, règles métier pures dans `domain.ts`). API publique via `index.ts`.
+- `src/shared/` : `ui/` (kit de composants : `BottomSheet`, `ConfirmDialog`, `useToast`…), `lib/` (`supabase.ts`, `dates.ts`, `errors.ts`, `queryClient.ts`), `hooks/` (`useToday`), `styles/`. Ne dépend jamais de `features/`.
 - `src/types/database.ts` : généré par `npm run db:types`, ne pas éditer.
 - Alias `@/` = `src/`. Détails : `docs/architecture.md`.
 
@@ -75,5 +75,5 @@ Source : `supabase/migrations/0001_init.sql`. Toutes les tables ont `user_id` (d
 
 - TypeScript strict, composants fonctionnels, CSS Modules + tokens uniquement.
 - Accessibilité : vrais boutons, labels, zones tactiles ≥ 44 px, contraste ≥ 4,5:1.
-- Petits commits Conventional Commits. Avant chaque commit : `npm run lint && npm run typecheck && npm run build`.
+- Petits commits Conventional Commits. Avant chaque commit : `npm run lint && npm run typecheck && npm test && npm run build`.
 - Ne pas ajouter de dépendance sans le signaler.

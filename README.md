@@ -89,6 +89,7 @@ opened directly.
 | `npm run format`    | Format files with Prettier                                                     |
 | `npm run typecheck` | Run the TypeScript compiler without emitting                                   |
 | `npm test`          | Run the tests once                                                             |
+| `npm run test:sql`  | Run the database tests in a throwaway Postgres (requires Docker)               |
 | `npm run db:types`  | Generate `src/types/database.ts` (set your project ID in `package.json` first) |
 
 ## License
