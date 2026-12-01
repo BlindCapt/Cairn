@@ -224,6 +224,34 @@ describe('Toast', () => {
     expect(screen.getAllByText('Capture traitée')).toHaveLength(1);
   });
 
+  it('keeps a toast shown by the action itself', () => {
+    function ChainDemo() {
+      const { showToast } = useToast();
+      return (
+        <button
+          type="button"
+          onClick={() =>
+            showToast({
+              message: 'Archivé',
+              action: { label: 'Annuler', onClick: () => showToast({ message: 'Annulé' }) },
+            })
+          }
+        >
+          Archiver
+        </button>
+      );
+    }
+    render(
+      <ToastProvider>
+        <ChainDemo />
+      </ToastProvider>,
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Archiver' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Annuler' }));
+    expect(screen.getByRole('status')).toHaveTextContent('Annulé');
+    expect(screen.queryByText('Archivé')).not.toBeInTheDocument();
+  });
+
   it('requires the provider', () => {
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     expect(() => render(<ArchiveDemo onUndo={() => {}} />)).toThrow(/ToastProvider/);

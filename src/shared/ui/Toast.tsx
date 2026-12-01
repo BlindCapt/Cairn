@@ -49,9 +49,10 @@ export function ToastProvider({ children }: { children: ReactNode }) {
                 type="button"
                 className={styles.action}
                 onClick={() => {
-                  toast.action?.onClick();
+                  // Close first: the action may show a new toast, which must stay.
                   setToast(null);
                   setPaused(false);
+                  toast.action?.onClick();
                 }}
               >
                 {toast.action.label}
