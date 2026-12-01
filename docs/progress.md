@@ -12,9 +12,9 @@ Lot 7 — Finition, PWA et sortie de la v0.1 · branche `feat/lot-7-release` (cr
 
 ### Étapes
 
-- [ ] 1. Mise à jour de l'app : service worker en mode « prompt », vérification régulière, toast « Nouvelle version disponible » avec « Recharger » (jamais de rechargement automatique pendant une saisie) ; version `0.1.0`.
-- [ ] 2. Passe accessibilité et animations : `prefers-reduced-motion` pour les défilements, relecture des rôles et libellés.
-- [ ] 3. Passe textes : relecture de tous les messages, pluriels, vocabulaire (item, bloc, tâche, capture).
+- [x] 1. Mise à jour de l'app : service worker en mode « prompt », vérification régulière, toast « Nouvelle version disponible » avec « Recharger » (jamais de rechargement automatique pendant une saisie) ; version `0.1.0`.
+- [x] 2. Passe accessibilité et animations : `prefers-reduced-motion` pour les défilements, relecture des rôles et libellés.
+- [x] 3. Passe textes : relecture de tous les messages, pluriels, vocabulaire (item, bloc, tâche, capture).
 - [ ] 4. Passe performance et chasse aux bugs (relecture des parcours, requêtes en double, re-rendus).
 - [ ] 5. README à jour, notes de version `v0.1.0`, récapitulatif `docs/lots/lot-7.md`.
 - [ ] 6. Après les recettes des Lots 2 à 7 et leur merge dans `main` : tag `v0.1.0`.
@@ -28,7 +28,7 @@ Lot 7 — Finition, PWA et sortie de la v0.1 · branche `feat/lot-7-release` (cr
 
 ### Prochaine étape précise
 
-Étape 1 : passer `vite.config.ts` en `registerType: 'prompt'` et écrire `src/app/UpdatePrompt.tsx` avec `virtual:pwa-register/react`.
+Étape 4 : passe performance et chasse aux bugs (relire les parcours Aujourd'hui / Capture / Blocs, requêtes en double). Puis étape 5 : README à jour, `docs/release-notes/v0.1.0.md`, récapitulatif `docs/lots/lot-7.md` (noter : passage du service worker de `autoUpdate` à `prompt`, la 1re mise à jour s'appliquera au prochain redémarrage complet de l'app installée). Étapes 1 à 3 faites et commitées (relecture des textes : rien à corriger).
 
 ### Points en suspens
 
