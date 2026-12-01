@@ -48,3 +48,7 @@ Contexte : hors ligne avec un jeton expiré, supabase-js renvoie une erreur rés
 ## D-011 — Clavier mobile : `interactive-widget=resizes-content` + `visualViewport` (2026-12-01, Lot 1)
 
 Contexte : risque R9 (clavier Android qui masque les champs des feuilles). · Décision : la balise viewport demande à Chrome Android de redimensionner la mise en page ; la feuille suit aussi `visualViewport` (autres navigateurs), fait défiler le champ actif et garde ses actions dans un pied fixe. · Raison : solution sans dépendance ; à confirmer en recette sur téléphone. · Réversible : oui.
+
+## D-012 — Lots enchaînés sans attendre la recette (2026-12-01, après le Lot 1)
+
+Contexte : après la recette du Lot 1, le propriétaire demande d'enchaîner directement sur le lot suivant quand rien ne bloque, la recette se faisant à partir des récapitulatifs. · Options envisagées : merger chaque lot dans `main` sans recette ; empiler les branches. · Décision : chaque branche de lot part de la précédente (`feat/lot-3-…` depuis `feat/lot-2-…`) et est poussée pour sa preview ; `main` (production) ne reçoit un lot qu'après le « Recette OK » du propriétaire, dans l'ordre. Les questions bloquantes (§5.2) arrêtent toujours l'exécution. · Raison : respecter la règle « jamais de push sur `main` sans feu vert de recette » tout en avançant. · Réversible : oui.
