@@ -1,5 +1,7 @@
+import { useQueryClient } from '@tanstack/react-query';
 import { useEffect, useRef } from 'react';
 import { returnOverdueCaptures } from './api';
+import { captureKeys } from './hooks';
 
 /**
  * Runs `return_overdue_captures(today)` once per signed-in user and per local day:
@@ -8,6 +10,7 @@ import { returnOverdueCaptures } from './api';
  */
 export function useReturnOverdueCaptures(userId: string | undefined, today: string) {
   const lastRun = useRef<string | null>(null);
+  const client = useQueryClient();
 
   useEffect(() => {
     if (!userId) return;
@@ -16,10 +19,15 @@ export function useReturnOverdueCaptures(userId: string | undefined, today: stri
       const key = `${userId}:${today}`;
       if (lastRun.current === key) return;
       lastRun.current = key;
-      returnOverdueCaptures(today).catch((error: unknown) => {
-        lastRun.current = null; // retry on the next opening
-        console.warn('Could not return overdue captures', error);
-      });
+      returnOverdueCaptures(today)
+        .then((count) => {
+          // Tasks came back to the Capture: refresh what shows them.
+          if (count > 0) void client.invalidateQueries({ queryKey: captureKeys.all });
+        })
+        .catch((error: unknown) => {
+          lastRun.current = null; // retry on the next opening
+          console.warn('Could not return overdue captures', error);
+        });
     }
 
     function handleVisibilityChange() {
@@ -29,5 +37,5 @@ export function useReturnOverdueCaptures(userId: string | undefined, today: stri
     run();
     document.addEventListener('visibilitychange', handleVisibilityChange);
     return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
-  }, [userId, today]);
+  }, [userId, today, client]);
 }
