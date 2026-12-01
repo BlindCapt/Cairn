@@ -10,29 +10,35 @@ to walk.
 - **Generic**: every feature is a reusable setting. Nothing about anyone's habits is hard-coded.
 - **Same app everywhere**: identical features on mobile and desktop.
 
-## Features (planned)
+## Features (v0.1)
 
-- **Item library**: each item (a task to check off or a block to start) exists once.
+- **Item library**: each item (a task to check off or a block to start) exists once. Indicative
+  duration for blocks, simple validation or a note with free fields, archive and restore.
 - **Day profiles**: a selection of items with per-profile settings (minimum or bonus, order, cue).
-  A typical week assigns a profile to each day.
-- **Today**: "minimum day" gauge, checklist, bonus items, one-off tasks, carousel of blocks
-  (start / pause / finish, timer, note when finishing).
-- **Notes on completion**: any item can ask for a note (one or more free fields).
-- **Capture**: an inbox to jot something down in 2 seconds. Each line leaves through one of three
-  exits: today, a date, or done. A planned task left undone goes back to the Capture; it is never
-  postponed automatically.
-- **Week**: stats, notes, and a text summary to paste into an AI assistant (no API call).
+  A typical week assigns a profile to each day. A 3-step quick start guides a new account.
+- **Today**: date and profile of the day, "minimum day" gauge (blocks included), minimum checklist,
+  bonus items, notes when checking, one-off tasks ("Juste aujourd'hui").
+- **Blocks**: carousel at the top of Today; start, pause, resume, finish with a timer computed from
+  timestamps (right after the phone sleeps or across devices), corrected time and a "where I am" note
+  shown the next days. One block runs at a time.
+- **Capture**: a floating + to jot something down in 2 seconds (also from the Android icon shortcut).
+  Each line leaves through one of three exits: today, a date, or done. A planned task left undone
+  goes back to the Capture; it is never postponed automatically.
+- **Reliable**: optimistic updates with rollback, calm offline messages, nothing typed is lost,
+  updates of the installed app offered with "Recharger".
+
+Planned: week view, stats and a text summary to paste into an AI assistant (v0.2).
 
 ## Roadmap
 
-- **v0.1**: usable every day (items, profiles, Today, Capture).
+- **v0.1** (released): usable every day (items, profiles, Today, blocks, Capture).
 - **v0.2**: week view and AI export.
 - **v0.3**: desktop layouts and public release.
 
 ## Stack
 
 React + Vite + TypeScript (strict), installable PWA (`vite-plugin-pwa`), React Router, Supabase
-(Postgres with Row Level Security, magic link auth), CSS Modules with design tokens, ESLint, Prettier,
+(Postgres with Row Level Security, magic link auth), TanStack Query, CSS Modules with design tokens, ESLint, Prettier,
 Vitest + Testing Library.
 
 ## Getting started
