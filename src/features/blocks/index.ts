@@ -1,3 +1,4 @@
+export { BlockCarousel, type CarouselBlock } from './BlockCarousel';
 export { BlockConflictError } from './api';
 export {
   elapsedSeconds,
@@ -15,3 +16,4 @@ export {
   useNotedSessions,
   useRunningSessions,
 } from './hooks';
+export { StaleBlockBanner } from './StaleBlockBanner';

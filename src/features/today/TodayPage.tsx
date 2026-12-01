@@ -1,4 +1,6 @@
 import { Link } from 'react-router';
+import { BlockCarousel, StaleBlockBanner, type CarouselBlock } from '@/features/blocks';
+import { useItems } from '@/features/items';
 import { SetupGuide } from '@/features/profiles';
 import { useToday } from '@/shared/hooks';
 import { capitalize, formatLongDate } from '@/shared/lib/dates';
@@ -24,6 +26,10 @@ function TodayContent() {
   const check = useCheckItem(day);
   const uncheck = useUncheckItem(day);
   const updateNote = useUpdateCheckNote(day);
+  const items = useItems();
+  const itemsById = new Map((items.data ?? []).map((item) => [item.id, item]));
+  // Shown whatever today's profile: a block left running on an earlier day.
+  const banner = <StaleBlockBanner today={day} itemsById={itemsById} />;
 
   const date = <p className={styles.date}>{capitalize(formatLongDate(day, day))}</p>;
 
@@ -31,6 +37,7 @@ function TodayContent() {
     return (
       <>
         {date}
+        {banner}
         <Skeleton lines={4} label="Chargement de la journée…" />
       </>
     );
@@ -39,6 +46,7 @@ function TodayContent() {
     return (
       <>
         {date}
+        {banner}
         <ErrorState message={toUserMessage(error)} onRetry={refetch} retrying={isRefetching} />
       </>
     );
@@ -48,6 +56,7 @@ function TodayContent() {
     return (
       <>
         {date}
+        {banner}
         <EmptyState
           title="Pas de profil prévu aujourd’hui"
           description="Assigne un profil à ce jour dans la semaine type : ta journée minimum s’affichera ici."
@@ -58,6 +67,9 @@ function TodayContent() {
   }
 
   const { profile, minimumTasks, bonusTasks, minimumBlocks, bonusBlocks, gauge } = view;
+  const blocks: CarouselBlock[] = [...minimumBlocks, ...bonusBlocks]
+    .sort((a, b) => a.link.position - b.link.position)
+    .map((block) => ({ item: block.item, level: block.link.level, session: block.session }));
   const isEmpty =
     minimumTasks.length + bonusTasks.length + minimumBlocks.length + bonusBlocks.length === 0;
 
@@ -91,7 +103,9 @@ function TodayContent() {
         </span>
       </div>
 
-      {/* Lot 5: block carousel (only when the profile has blocks). */}
+      {banner}
+
+      {blocks.length > 0 && <BlockCarousel blocks={blocks} today={day} itemsById={itemsById} />}
 
       {isEmpty ? (
         <EmptyState
