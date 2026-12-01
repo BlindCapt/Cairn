@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen, within } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { createMemoryRouter, RouterProvider } from 'react-router';
 import { toLocalISODate } from '@/shared/lib/dates';
 import { createSupabaseMock, fakeSession } from '@/test/mockSupabase';
@@ -49,7 +49,7 @@ describe('router, signed in', () => {
   ])('renders %s with its title', async (path, title) => {
     renderAt(path);
     expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument();
-    expect(document.title).toBe(`${title} · Cairn`);
+    await waitFor(() => expect(document.title).toBe(`${title} · Cairn`));
   });
 
   it.each(['/', '/capture', '/profiles', '/items'])(
