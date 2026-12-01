@@ -8,32 +8,33 @@ Maquettes : présentes en local dans `docs/mockups/`, mais **hors du dépôt** (
 
 ## En cours
 
-Lot 2 — Items (bibliothèque) · branche `feat/lot-2-items` · démarré le 2026-12-01
+Lot 3 — Profils et semaine type · branche `feat/lot-3-profiles` (créée depuis `feat/lot-2-items`, D-012) · démarré le 2026-12-01
 
 ### Étapes
 
-- [x] 1. Domaine des items (`features/items/domain.ts`) : validation du formulaire, normalisation (libellé, durée, champs de note), règles de changement de type, tri, résumés affichés, libellé en double ; utilitaire de pluriel partagé.
-- [x] 2. Accès aux données (`api.ts`) et hooks TanStack Query (`hooks.ts`) : liste, création, modification, archivage / restauration optimistes, suppression, usage d'un item (historique, profils).
-- [x] 3. Formulaire d'item (feuille) : libellé, type, durée, validation simple / avec note, champs de note (ajout, suppression, Monter / Descendre), erreurs à côté des champs, avertissement de doublon.
-- [x] 4. Écran Items : liste des actifs, création, modification, archivage (toast « Annuler »), suppression définitive ou proposition d'archivage, 4 états.
-- [x] 5. Écran Items archivés (`/items/archived`) : liste, restauration, 4 états.
-- [x] 6. Relecture, documentation, récapitulatif `docs/lots/lot-2.md`.
+- [ ] 1. Domaine des profils (`features/profiles/domain.ts`) : positions espacées (ajout, montée, descente, renumérotation), profil du jour (§6.1), compteurs minimum / bonus, résumés, jours de la semaine, validation du nom et du repère.
+- [ ] 2. Accès aux données et hooks : profils, liens profil ↔ item, semaine type (mises à jour optimistes).
+- [ ] 3. Écran Profils : liste (couleur, compteurs), création (nom, couleur, « Utiliser ce profil tous les jours » pour le premier), semaine type (7 jours, profil ou « Aucun »), 4 états. Composant `SelectField` partagé.
+- [ ] 4. Écran d'édition d'un profil : nom et couleur, items du profil (niveau, repère, Monter / Descendre, Retirer avec « Annuler », Modifier l'item), suppression du profil avec les jours concernés.
+- [ ] 5. Feuille « Ajouter » : depuis la bibliothèque (en bonus, en fin, sans repère) et « Nouvel item » (formulaire du Lot 2 + niveau + repère).
+- [ ] 6. Démarrage rapide (3 étapes) sur Aujourd'hui tant que la configuration est incomplète.
+- [ ] 7. Relecture, documentation, récapitulatif `docs/lots/lot-3.md`.
 
 ### Critères d'acceptation
 
-- [ ] Je crée une tâche simple, une tâche avec 2 champs de note et un bloc de 1h30 avec 1 champ. Ils apparaissent dans la liste avec les bonnes indications.
-- [ ] Je modifie un libellé, et le changement est visible partout.
-- [ ] J'archive un item : il disparaît de la liste et apparaît dans « Archivés ». Je le restaure.
-- [ ] Je ne peux pas supprimer un item qui a un historique. On me propose l'archivage.
-- [ ] Formulaire invalide : les erreurs sont claires et placées à côté du champ concerné, et la saisie n'est pas perdue.
+- [ ] Je crée 2 profils qui partagent au moins un item, avec des niveaux et repères différents dans chacun.
+- [ ] Je réordonne les items d'un profil, et l'ordre est conservé après rechargement.
+- [ ] J'assigne un profil à chaque jour, et « Aucun » à un jour.
+- [ ] Je supprime un profil assigné à un jour : confirmation explicite, puis ce jour passe à « Aucun ».
+- [ ] Nouveau compte : le démarrage rapide me mène à une journée configurée en moins de 2 minutes.
 
 ### Prochaine étape précise
 
-Lot 2 livré (récap `docs/lots/lot-2.md`, recette en attente). Démarrer le Lot 3 (Profils et semaine type) sur une branche `feat/lot-3-profiles` créée depuis `feat/lot-2-items` (D-012).
+Étape 1 : écrire `src/features/profiles/domain.ts` et ses tests.
 
 ### Points en suspens
 
-- Recette du Lot 2 par le propriétaire ; ensuite merger `feat/lot-2-items` dans `main`, avant les lots suivants.
+- Recettes des Lots 2 et 3 par le propriétaire ; merger dans `main` dans l'ordre (Lot 2, puis Lot 3).
 
 ## Lots terminés
 
