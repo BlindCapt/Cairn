@@ -214,12 +214,12 @@ describe('edge cases', () => {
     act(() => {
       window.dispatchEvent(new Event('offline'));
     });
-    expect(screen.getByText(/Hors connexion/)).toBeInTheDocument();
+    expect(await screen.findByText(/Hors connexion/)).toBeInTheDocument();
     onLine.mockReturnValue(true);
     act(() => {
       window.dispatchEvent(new Event('online'));
     });
-    expect(screen.queryByText(/Hors connexion/)).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText(/Hors connexion/)).not.toBeInTheDocument());
     expect(screen.getByRole('heading', { level: 1, name: 'Aujourd’hui' })).toBeInTheDocument();
   });
 });
