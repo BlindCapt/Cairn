@@ -3,7 +3,7 @@ import { LoginPage, RequireAuth, RequireGuest } from '@/features/auth';
 import { CapturePage } from '@/features/capture';
 import { ItemsPage } from '@/features/items';
 import { ProfilesPage } from '@/features/profiles';
-import { SettingsPage } from '@/features/settings';
+import { ComponentsPage, SettingsPage } from '@/features/settings';
 import { TodayPage } from '@/features/today';
 import { AppLayout } from './AppLayout';
 import { AppErrorFallback } from './ErrorBoundary';
@@ -28,6 +28,11 @@ export const routes: RouteObject[] = [
             path: paths.settings,
             element: <SettingsPage />,
             handle: handle({ title: 'Réglages', secondary: true }),
+          },
+          {
+            path: paths.components,
+            element: <ComponentsPage />,
+            handle: handle({ title: 'Composants', secondary: true }),
           },
         ],
       },

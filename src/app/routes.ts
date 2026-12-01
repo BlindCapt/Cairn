@@ -5,6 +5,8 @@ export const paths = {
   profiles: '/profiles',
   items: '/items',
   settings: '/settings',
+  /** Checks the shared components on a device (reached from Settings). */
+  components: '/settings/components',
   login: '/login',
 } as const;
 

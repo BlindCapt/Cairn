@@ -112,6 +112,26 @@ describe('router, signed in', () => {
     expect(router.state.location.pathname).toBe('/');
   });
 
+  it('opens the component check page from Settings, with a working sheet and toast', async () => {
+    renderAt('/settings');
+    fireEvent.click(
+      await screen.findByRole('link', { name: 'Vérifier l’affichage des composants' }),
+    );
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Composants' }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Ouvrir une feuille' }));
+    expect(screen.getByRole('dialog', { name: 'Feuille d’exemple' })).toBeInTheDocument();
+    expect(screen.getByLabelText('Premier champ')).toHaveFocus();
+    fireEvent.click(screen.getByRole('button', { name: 'Fermer' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Afficher un toast' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Annuler' }));
+    expect(screen.getByText('Annulé : rien n’a changé')).toBeInTheDocument();
+  });
+
   it('shows the account email and the app version in Settings', async () => {
     renderAt('/settings');
     expect(await screen.findByText('test@example.com')).toBeInTheDocument();

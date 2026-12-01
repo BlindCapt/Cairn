@@ -1,3 +1,4 @@
+import { Link } from 'react-router';
 import { SignOutButton, useAuth } from '@/features/auth';
 import { Card } from '@/shared/ui';
 import { formatAppVersion } from './appVersion';
@@ -22,6 +23,9 @@ export function SettingsPage() {
         </h2>
         <p className={styles.label}>Version de l’app</p>
         <p className={styles.value}>{formatAppVersion(__APP_VERSION__, __APP_BUILD__)}</p>
+        <Link to="components" className={styles.link}>
+          Vérifier l’affichage des composants
+        </Link>
       </Card>
     </>
   );
