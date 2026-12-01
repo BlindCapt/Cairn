@@ -32,6 +32,10 @@ L'écran Aujourd'hui affiche la journée : la date, le profil du jour, la jauge 
 - Couverts : notes (copie figée, valeurs vides, lecture d'un JSON inattendu) ; vue du jour (semaine type, exception, aucun profil, profil supprimé, ordre, repères, blocs hors checklist, archivés ignorés, coches d'un autre jour ignorées) ; jauge (blocs minimum seulement si « faits », bonus exclus, total 0, réussite puis retour en arrière) ; coche « déjà faite » = succès ; optimisme et retour arrière (cocher, décocher) ; ligne de tâche (coche simple, échec avec message, feuille de note, « Annuler », « Valider sans note ? », note conservée en cas d'échec, affichage, modification avec les intitulés figés, confirmation avant de décocher) ; écran (date, pastille, ordre et repères, jauge qui avance / recule, message de réussite, bonus non comptés, note affichée, « blocs inclus », jour sans profil, profil vide, **passage de minuit** avec cases vides le lendemain, erreur + Réessayer).
 - **Non couvert automatiquement** : rendu visuel, changement d'heure réel du téléphone, deux appareils en même temps.
 
+## Correction après livraison
+
+- Premier run de CI rouge : des tests chargeaient le client Supabase sans `.env.local` (absent en CI). Correctif commun aux Lots 3 et 4 (réglages factices pour les tests, un test d'effet rendu asynchrone). CI verte depuis.
+
 ## Recette à faire (sur téléphone + PC)
 
 Prérequis : un profil assigné au jour d'aujourd'hui, avec 2 tâches minimum (dont une avec un repère), 1 tâche bonus et 1 tâche « Demander une note » (1 ou 2 champs).
