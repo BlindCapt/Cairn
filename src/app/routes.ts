@@ -4,6 +4,7 @@ export const paths = {
   capture: '/capture',
   profiles: '/profiles',
   items: '/items',
+  archivedItems: '/items/archived',
   settings: '/settings',
   /** Checks the shared components on a device (reached from Settings). */
   components: '/settings/components',
