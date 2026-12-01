@@ -46,6 +46,11 @@ src/types      generated database types
 - **Query keys**: `[feature, entity, ...params]`, with the local day **last** for day-scoped data, e.g.
   `['items', 'list']`, `['today', 'checks', '2026-12-01']`. When the local day changes with the app open,
   `TodayProvider` invalidates every query.
+- Forms (create / edit in a sheet) wait for the server and keep the input on failure; one-tap actions
+  (archive, restore, delete, check…) are optimistic with rollback. After an item changes, every query is
+  invalidated, since profiles and Today display items.
+- Shared test helpers: `src/test/queryWrapper.tsx` (query client + toasts), `src/test/factories.ts`
+  (rows), and `vi.mock('./api')` to stand in for the data layer of a feature.
 - A request rejected because the session is no longer valid (`classifyError(error) === 'auth'`) signs
   out on this device; the route guard then shows `/login`.
 
