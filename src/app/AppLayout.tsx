@@ -14,6 +14,7 @@ import {
   TodayIcon,
 } from '@/shared/ui';
 import { OfflineBanner } from './OfflineBanner';
+import { UpdatePrompt } from './UpdatePrompt';
 import { isRouteHandle, paths } from './routes';
 import styles from './AppLayout.module.css';
 
@@ -77,6 +78,7 @@ export function AppLayout() {
           )}
         </header>
         <OfflineBanner />
+        <UpdatePrompt />
         <main className={styles.main}>
           <Outlet />
         </main>
