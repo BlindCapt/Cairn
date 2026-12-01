@@ -12,11 +12,11 @@ Lot 5 — Blocs · branche `feat/lot-5-blocks` (créée depuis `feat/lot-4-today
 
 ### Étapes
 
-- [ ] 1. Domaine des blocs (`features/blocks/domain.ts`) : temps écoulé calculé depuis les horodatages, format du chrono, statuts, transitions (démarrer, pause, reprendre, terminer, rouvrir), tri du carrousel, dernière note, temps corrigé (pas de 5 min, ≥ 0), bloc d'un jour précédent encore en cours.
-- [ ] 2. Accès aux données et hooks : sessions du jour, bloc en cours (tous jours), dernières notes ; mutations optimistes avec mises à jour conditionnelles (conflits entre appareils détectés), bascule « un seul en cours » (pause puis démarrage).
-- [ ] 3. Carte de bloc et feuille « Terminer » (temps modifiable, champs de note, chrono qui continue) ; hook `useNow`.
-- [ ] 4. Carrousel dans Aujourd'hui (défilement avec accroche, points, précédent / suivant, calé sur le bloc en cours), confirmation de bascule, bandeau « bloc d'un jour précédent encore en cours », jauge avec les blocs faits.
-- [ ] 5. Relecture, documentation, récapitulatif `docs/lots/lot-5.md`.
+- [x] 1. Domaine des blocs (`features/blocks/domain.ts`) : temps écoulé calculé depuis les horodatages, format du chrono, statuts, transitions (démarrer, pause, reprendre, terminer, rouvrir), tri du carrousel, dernière note, temps corrigé (pas de 5 min, ≥ 0), bloc d'un jour précédent encore en cours.
+- [x] 2. Accès aux données et hooks : sessions du jour, bloc en cours (tous jours), dernières notes ; mutations optimistes avec mises à jour conditionnelles (conflits entre appareils détectés), bascule « un seul en cours » (pause puis démarrage).
+- [x] 3. Carte de bloc et feuille « Terminer » (temps modifiable, champs de note, chrono qui continue) ; hook `useNow`.
+- [x] 4. Carrousel dans Aujourd'hui (défilement avec accroche, points, précédent / suivant, calé sur le bloc en cours), confirmation de bascule, bandeau « bloc d'un jour précédent encore en cours », jauge avec les blocs faits.
+- [x] 5. Relecture, documentation, récapitulatif `docs/lots/lot-5.md`.
 
 ### Critères d'acceptation
 
@@ -30,7 +30,7 @@ Lot 5 — Blocs · branche `feat/lot-5-blocks` (créée depuis `feat/lot-4-today
 
 ### Prochaine étape précise
 
-Étape 1 : écrire `src/features/blocks/domain.ts` et ses tests.
+Lot 5 livré (récap `docs/lots/lot-5.md`, recette en attente). Démarrer le Lot 6 (Capture et « Juste aujourd'hui ») sur `feat/lot-6-capture`, créée depuis `feat/lot-5-blocks` (D-012).
 
 ### Points en suspens
 
@@ -38,6 +38,7 @@ Lot 5 — Blocs · branche `feat/lot-5-blocks` (créée depuis `feat/lot-4-today
 
 ## Lots terminés
 
+- Lot 5 — Blocs — livré le 2026-12-01, recette en attente — voir docs/lots/lot-5.md
 - Lot 4 — Aujourd'hui (tâches, jauge, notes) — livré le 2026-12-01, recette en attente — voir docs/lots/lot-4.md
 - Lot 3 — Profils et semaine type — livré le 2026-12-01, recette en attente — voir docs/lots/lot-3.md
 - Lot 2 — Items — livré le 2026-12-01, recette en attente — voir docs/lots/lot-2.md

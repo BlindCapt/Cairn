@@ -108,3 +108,19 @@ Contexte : §3.1 (rien de saisi n'est perdu) et §3.2 (retour immédiat). · Dé
 ## D-026 — En-tête d'Aujourd'hui (2026-12-01, Lot 4)
 
 Contexte : « date complète, pastille du profil (non cliquable en v0.1), lien vers Réglages ». · Décision : le titre « Aujourd'hui » et le lien Réglages restent dans l'en-tête du shell ; la date (« Mardi 1 décembre ») et la pastille (couleur + nom, annoncée « Profil du jour : … ») sont en haut de l'écran. · Raison : un seul en-tête cohérent dans toute l'app. · Réversible : oui.
+
+## D-027 — Horodatages des blocs écrits par l'app, écritures conditionnelles (2026-12-01, Lot 5)
+
+Contexte : §5.3 demande des horodatages serveur « quand c'est possible » ; sans fonction Postgres (donc sans migration), l'API ne peut pas écrire `now()` dans une mise à jour. · Options envisagées : nouvelle migration avec des fonctions `start_block` / `pause_block` ; horodatages de l'appareil. · Décision : l'app écrit l'heure de l'appareil (`resumed_at`, `started_at`, `ended_at`) ; le temps reste toujours recalculé depuis ces horodatages. Chaque écriture n'est appliquée que si la session est encore dans l'état affiché (même statut, même `resumed_at`) : sinon c'est un conflit (« Ce bloc a changé sur un autre appareil »), l'écran se recharge. · Raison : pas de migration en v0.1 (§5.7) ; l'écart d'horloge entre téléphones synchronisés est de quelques secondes. Évolution possible : B-13. · Réversible : oui.
+
+## D-028 — Bascule d'un bloc à l'autre et double tap (2026-12-01, Lot 5)
+
+Contexte : un seul bloc en cours ; double tap rapide sur « Démarrer ». · Décision : les actions d'un bloc attendent de savoir si un autre bloc tourne (y compris d'un jour précédent) ; la bascule demande confirmation, puis met l'autre en pause et démarre celui-ci, dans cet ordre (deux écritures). Un garde synchrone ignore un second tap pendant une écriture, et les boutons sont désactivés ; la base refuse de toute façon un doublon. · Raison : critères et cas limites du Lot 5. · Réversible : oui.
+
+## D-029 — Feuille « Terminer » d'un bloc (2026-12-01, Lot 5)
+
+Contexte : §6.4. · Décision : le temps suit le chrono tant qu'il n'est pas corrigé ; « − 5 min » / « + 5 min » le fixent (jamais sous 0). Les champs de note sont facultatifs : tous vides = pas de note, sans confirmation (contrairement aux tâches, la validation porte d'abord sur le temps). Un bloc rouvert garde sa note, préremplie avec ses intitulés figés. La feuille attend le serveur et garde la saisie en cas d'échec. « Rouvrir » n'est proposé que pour un bloc fait aujourd'hui. · Réversible : oui.
+
+## D-030 — Carrousel à toutes les largeurs (2026-12-01, Lot 5)
+
+Contexte : la maquette PC montre une grille ; les mises en page PC dédiées sont en v0.3 (§2.2). · Décision : carrousel partout (une carte et le début de la suivante sur téléphone, deux cartes à partir de 768 px), avec points et boutons précédent / suivant. · Réversible : oui.
