@@ -45,6 +45,9 @@ export function AppLayout() {
 
   useEffect(() => {
     document.title = handle ? `${handle.title} · Cairn` : 'Cairn';
+    return () => {
+      document.title = 'Cairn';
+    };
   }, [handle]);
 
   function goBack() {
