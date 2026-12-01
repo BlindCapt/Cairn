@@ -11,12 +11,12 @@ Maquettes : présentes en local dans `docs/mockups/`, mais **hors du dépôt** (
 Lot 1 — Fondations applicatives et shell · branche `feat/lot-1-foundations` · démarré le 2026-12-01
 
 ### Étapes
-- [ ] 1. CI GitHub Actions (`npm ci` → lint → typecheck → test → build) + tests SQL dans `postgres:16` (stub `auth`, migrations, `supabase/tests/*.sql`).
-- [ ] 2. TanStack Query : dépendance, `QueryClient` (rechargement au focus et à la reconnexion, tentatives limitées), provider, conventions de clés documentées.
-- [ ] 3. Couche d'erreurs : traduction des erreurs Supabase / réseau en français (`shared/lib/errors.ts`), `ErrorBoundary` de l'app avec « Recharger ».
-- [ ] 4. Kit UI simple : `Button`, `IconButton`, icônes, `TextField`, `TextArea`, `NumberField`, `DurationField`, `Checkbox`, `SegmentedControl`, `Chip`, `Card`, `ProgressBar`, `EmptyState`, `ErrorState`, `Skeleton`, `ColorPicker`, `Fab`.
-- [ ] 5. Kit UI interactif : `BottomSheet` (clavier, geste, Échap, focus), `ConfirmDialog`, `Toast` + provider (action « Annuler »).
-- [ ] 6. Utilitaires de date français (format long, « Hier », « Demain ») et hook `useToday()` (minute + retour au premier plan, invalidation, retour des captures).
+- [x] 1. CI GitHub Actions (`npm ci` → lint → typecheck → test → build) + tests SQL dans `postgres:16` (stub `auth`, migrations, `supabase/tests/*.sql`).
+- [x] 2. TanStack Query : dépendance, `QueryClient` (rechargement au focus et à la reconnexion, tentatives limitées), provider, conventions de clés documentées.
+- [x] 3. Couche d'erreurs : traduction des erreurs Supabase / réseau en français (`shared/lib/errors.ts`), `ErrorBoundary` de l'app avec « Recharger ».
+- [x] 4. Kit UI simple : `Button`, `IconButton`, icônes, `TextField`, `TextArea`, `NumberField`, `DurationField`, `Checkbox`, `SegmentedControl`, `Chip`, `Card`, `ProgressBar`, `EmptyState`, `ErrorState`, `Skeleton`, `ColorPicker`, `Fab`.
+- [x] 5. Kit UI interactif : `BottomSheet` (clavier, geste, Échap, focus), `ConfirmDialog`, `Toast` + provider (action « Annuler »).
+- [x] 6. Utilitaires de date français (format long, « Hier », « Demain ») et hook `useToday()` (minute + retour au premier plan, invalidation, retour des captures).
 - [ ] 7. Shell : en-tête (titre de l'écran + Réglages), barre du bas à 4 onglets (Semaine masqué), zones sûres, emplacement du bouton flottant, états vides des 4 onglets.
 - [ ] 8. Écran Réglages : email du compte, « Se déconnecter » (déplacé depuis le layout), version de l'app.
 - [ ] 9. Cas limites : session expirée → retour propre à `/login` ; hors ligne au démarrage → écran calme avec « Réessayer ».
@@ -31,7 +31,7 @@ Lot 1 — Fondations applicatives et shell · branche `feat/lot-1-foundations` �
 - [ ] Coupure réseau simulée : un message d'erreur calme apparaît et l'app ne plante pas.
 
 ### Prochaine étape précise
-Créer la branche `feat/lot-1-foundations` depuis `main`, puis étape 1 : écrire `supabase/tests/` (stub `auth`, tests SQL) et `.github/workflows/ci.yml`.
+Étape 7 : refaire `src/app/AppLayout.tsx` (en-tête avec titre via `handle` des routes + lien Réglages, barre du bas à 4 onglets avec icônes, Semaine retiré de la nav et de la route), états vides des 4 pages, `errorElement` sur les routes.
 
 ### Points en suspens
 - Aucun.
