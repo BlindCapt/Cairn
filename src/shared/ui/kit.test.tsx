@@ -11,6 +11,7 @@ import {
   NumberField,
   ProgressBar,
   SegmentedControl,
+  SelectField,
   Skeleton,
   TextField,
 } from './index';
@@ -216,5 +217,26 @@ describe('Skeleton', () => {
   it('announces loading', () => {
     render(<Skeleton />);
     expect(screen.getByRole('status')).toHaveTextContent('Chargement…');
+  });
+});
+
+describe('SelectField', () => {
+  it('is a labelled native select reporting the chosen value', () => {
+    const onChange = vi.fn();
+    render(
+      <SelectField
+        label="Lundi"
+        value=""
+        options={[
+          { value: '', label: 'Aucun' },
+          { value: 'p1', label: 'Semaine' },
+        ]}
+        onChange={onChange}
+      />,
+    );
+    const select = screen.getByRole('combobox', { name: 'Lundi' });
+    expect(select).toHaveDisplayValue('Aucun');
+    fireEvent.change(select, { target: { value: 'p1' } });
+    expect(onChange).toHaveBeenCalledWith('p1');
   });
 });
