@@ -2,13 +2,14 @@
  * Today's rules (pure functions): which profile, which tasks, the "minimum day" gauge.
  * See docs/mvp-plan.md §6.1, §6.2, §6.3 and Lot 4.
  */
+import type { BlockSession } from '@/features/blocks';
 import type { Item } from '@/features/items';
 import { resolveProfileId, type DayProfile, type ProfileItem } from '@/features/profiles';
 import { parseNote, type Note } from '@/shared/lib/notes';
 import type { Tables } from '@/types/database';
 
 export type ItemCheck = Tables<'item_checks'>;
-export type BlockSession = Tables<'block_sessions'>;
+export type { BlockSession };
 export type ProfileOverride = Tables<'profile_overrides'>;
 
 export interface TodayTask {

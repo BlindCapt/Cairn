@@ -2,21 +2,14 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useItems } from '@/features/items';
 import { useProfileItems, useProfiles, useWeekSchedule } from '@/features/profiles';
 import { noteToJson, type Note } from '@/shared/lib/notes';
-import {
-  checkItem,
-  fetchBlockSessions,
-  fetchChecks,
-  fetchOverrides,
-  uncheckItem,
-  updateCheckNote,
-} from './api';
+import { useBlockSessions } from '@/features/blocks';
+import { checkItem, fetchChecks, fetchOverrides, uncheckItem, updateCheckNote } from './api';
 import { buildTodayView, type ItemCheck, type TodayView } from './domain';
 
 export const todayKeys = {
   all: ['today'] as const,
   overrides: (day: string) => ['today', 'overrides', day] as const,
   checks: (day: string) => ['today', 'checks', day] as const,
-  sessions: (day: string) => ['today', 'sessions', day] as const,
 };
 
 /** Today's view and its loading / error state. */
@@ -28,7 +21,7 @@ export function useTodayView(day: string) {
     useItems(),
     useQuery({ queryKey: todayKeys.overrides(day), queryFn: () => fetchOverrides(day) }),
     useQuery({ queryKey: todayKeys.checks(day), queryFn: () => fetchChecks(day) }),
-    useQuery({ queryKey: todayKeys.sessions(day), queryFn: () => fetchBlockSessions(day) }),
+    useBlockSessions(day),
   ] as const;
   const [profiles, links, week, items, overrides, checks, sessions] = queries;
 

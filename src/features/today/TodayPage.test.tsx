@@ -22,11 +22,19 @@ vi.mock('@/features/items/api', async () => {
   return apis.current.itemsApi;
 });
 
+vi.mock('@/features/blocks/api', () => ({
+  BlockConflictError: class extends Error {},
+  fetchBlockSessions: vi.fn(async () => []),
+  fetchRunningSessions: vi.fn(async () => []),
+  fetchNotedSessions: vi.fn(async () => []),
+  insertSession: vi.fn(),
+  updateSession: vi.fn(),
+}));
+
 // Today's data layer: checks kept in memory.
 const todayDb = vi.hoisted(() => ({ checks: [] as ItemCheck[] }));
 vi.mock('./api', () => ({
   fetchOverrides: vi.fn(async () => []),
-  fetchBlockSessions: vi.fn(async () => []),
   fetchChecks: vi.fn(async (day: string) => todayDb.checks.filter((c) => c.day === day)),
   checkItem: vi.fn(async (itemId: string, day: string, note: unknown) => {
     todayDb.checks.push({

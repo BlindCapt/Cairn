@@ -1,7 +1,7 @@
 import { isUniqueViolation } from '@/shared/lib/errors';
 import { noteToJson, type Note } from '@/shared/lib/notes';
 import { supabase } from '@/shared/lib/supabase';
-import type { BlockSession, ItemCheck, ProfileOverride } from './domain';
+import type { ItemCheck, ProfileOverride } from './domain';
 
 /** Profile override for that day (v0.2 feature, already taken into account). */
 export async function fetchOverrides(day: string): Promise<ProfileOverride[]> {
@@ -12,12 +12,6 @@ export async function fetchOverrides(day: string): Promise<ProfileOverride[]> {
 
 export async function fetchChecks(day: string): Promise<ItemCheck[]> {
   const { data, error } = await supabase.from('item_checks').select('*').eq('day', day);
-  if (error) throw error;
-  return data;
-}
-
-export async function fetchBlockSessions(day: string): Promise<BlockSession[]> {
-  const { data, error } = await supabase.from('block_sessions').select('*').eq('day', day);
   if (error) throw error;
   return data;
 }
