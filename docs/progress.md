@@ -12,12 +12,12 @@ Lot 6 — Capture et « Juste aujourd'hui » · branche `feat/lot-6-capture` (cr
 
 ### Étapes
 
-- [ ] 1. Domaine de la Capture (`features/capture/domain.ts`) : validation du texte, transitions §6.5, tri de la Capture, regroupement des « Prévues », raccourcis de date, tâches de « Juste aujourd'hui ».
-- [ ] 2. Accès aux données et hooks : captures actives, faites aujourd'hui, création, planification, traité / annuler, cocher / décocher, retirer d'aujourd'hui, modifier, supprimer ; rechargement après le retour des tâches non faites.
-- [ ] 3. Feuille de capture rapide + bouton flottant (Aujourd'hui, Profils, Items) + raccourci `/capture?quick=1`.
-- [ ] 4. Écran Capture : champ d'ajout, liste à trier, actions par ligne (Aujourd'hui, Choisir une date, Traité + Annuler, Modifier, Supprimer), section « Prévues » repliée, compteur dans l'onglet.
-- [ ] 5. « Juste aujourd'hui » dans Aujourd'hui (cocher, décocher, retirer d'aujourd'hui), visible aussi sans profil.
-- [ ] 6. Relecture, documentation, récapitulatif `docs/lots/lot-6.md`.
+- [x] 1. Domaine de la Capture (`features/capture/domain.ts`) : validation du texte, transitions §6.5, tri de la Capture, regroupement des « Prévues », raccourcis de date, tâches de « Juste aujourd'hui ».
+- [x] 2. Accès aux données et hooks : captures actives, faites aujourd'hui, création, planification, traité / annuler, cocher / décocher, retirer d'aujourd'hui, modifier, supprimer ; rechargement après le retour des tâches non faites.
+- [x] 3. Feuille de capture rapide + bouton flottant (Aujourd'hui, Profils, Items) + raccourci `/capture?quick=1`.
+- [x] 4. Écran Capture : champ d'ajout, liste à trier, actions par ligne (Aujourd'hui, Choisir une date, Traité + Annuler, Modifier, Supprimer), section « Prévues » repliée, compteur dans l'onglet.
+- [x] 5. « Juste aujourd'hui » dans Aujourd'hui (cocher, décocher, retirer d'aujourd'hui), visible aussi sans profil.
+- [x] 6. Relecture, documentation, récapitulatif `docs/lots/lot-6.md`.
 
 ### Critères d'acceptation
 
@@ -31,7 +31,7 @@ Lot 6 — Capture et « Juste aujourd'hui » · branche `feat/lot-6-capture` (cr
 
 ### Prochaine étape précise
 
-Étape 1 : écrire `src/features/capture/domain.ts` et ses tests.
+Lot 6 livré (récap `docs/lots/lot-6.md`, recette en attente). Démarrer le Lot 7 (Finition, PWA, sortie v0.1) sur `feat/lot-7-release`, créée depuis `feat/lot-6-capture` (D-012). Le tag `v0.1.0` ne sera posé qu'après les recettes et le merge des Lots 2 à 7 dans `main`.
 
 ### Points en suspens
 
@@ -39,6 +39,7 @@ Lot 6 — Capture et « Juste aujourd'hui » · branche `feat/lot-6-capture` (cr
 
 ## Lots terminés
 
+- Lot 6 — Capture et « Juste aujourd'hui » — livré le 2026-12-01, recette en attente — voir docs/lots/lot-6.md
 - Lot 5 — Blocs — livré le 2026-12-01, recette en attente — voir docs/lots/lot-5.md
 - Lot 4 — Aujourd'hui (tâches, jauge, notes) — livré le 2026-12-01, recette en attente — voir docs/lots/lot-4.md
 - Lot 3 — Profils et semaine type — livré le 2026-12-01, recette en attente — voir docs/lots/lot-3.md
