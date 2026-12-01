@@ -8,32 +8,33 @@ Maquettes : présentes en local dans `docs/mockups/`, mais **hors du dépôt** (
 
 ## En cours
 
-Lot 4 — Aujourd'hui (tâches, jauge, notes) · branche `feat/lot-4-today` (créée depuis `feat/lot-3-profiles`, D-012) · démarré le 2026-12-01
+Lot 5 — Blocs · branche `feat/lot-5-blocks` (créée depuis `feat/lot-4-today`, D-012) · démarré le 2026-12-01
 
 ### Étapes
 
-- [x] 1. Notes partagées (`shared/lib/notes.ts` : copie figée `[{label, value}]`, lecture sûre du JSON, champs vides) et domaine d'Aujourd'hui (`features/today/domain.ts` : vue du jour, séparation minimum / bonus, jauge §6.2).
-- [x] 2. Accès aux données et hooks : exception du jour, coches du jour, sessions de blocs du jour ; cocher / décocher / modifier la note de façon optimiste, doublon (unicité) traité comme un succès.
-- [x] 3. Composants : jauge « journée minimum » + message de réussite, ligne de tâche (cocher, note affichée, modifier, décocher avec confirmation), feuille de note (« Valider sans note ? »).
-- [x] 4. Écran Aujourd'hui : date, pastille du profil, jauge, checklist minimum, « En plus, si ça vient », emplacements des blocs et de « Juste aujourd'hui », états (aucun profil, profil vide, chargement, erreur), passage de minuit.
-- [x] 5. Relecture, documentation, récapitulatif `docs/lots/lot-4.md`.
+- [ ] 1. Domaine des blocs (`features/blocks/domain.ts`) : temps écoulé calculé depuis les horodatages, format du chrono, statuts, transitions (démarrer, pause, reprendre, terminer, rouvrir), tri du carrousel, dernière note, temps corrigé (pas de 5 min, ≥ 0), bloc d'un jour précédent encore en cours.
+- [ ] 2. Accès aux données et hooks : sessions du jour, bloc en cours (tous jours), dernières notes ; mutations optimistes avec mises à jour conditionnelles (conflits entre appareils détectés), bascule « un seul en cours » (pause puis démarrage).
+- [ ] 3. Carte de bloc et feuille « Terminer » (temps modifiable, champs de note, chrono qui continue) ; hook `useNow`.
+- [ ] 4. Carrousel dans Aujourd'hui (défilement avec accroche, points, précédent / suivant, calé sur le bloc en cours), confirmation de bascule, bandeau « bloc d'un jour précédent encore en cours », jauge avec les blocs faits.
+- [ ] 5. Relecture, documentation, récapitulatif `docs/lots/lot-5.md`.
 
 ### Critères d'acceptation
 
-- [ ] Le profil prévu pour ce jour de la semaine s'affiche, avec ses tâches minimum et bonus dans le bon ordre et leurs repères.
-- [ ] Je coche une tâche simple : la jauge avance immédiatement. Je décoche : elle recule.
-- [ ] Je coche une tâche avec note : la feuille s'ouvre, je saisis, je valide, et la note s'affiche sous la tâche. Je la modifie.
-- [ ] Toutes les tâches minimum cochées (sans blocs minimum dans le profil) : le message de réussite apparaît.
-- [ ] Jour sans profil : un état vide clair avec un lien vers la semaine type.
-- [ ] En réglant l'horloge du téléphone, ou en laissant l'app ouverte à minuit : le jour change proprement.
+- [ ] Je démarre un bloc : le chrono tourne. Je verrouille le téléphone 5 minutes : au retour, le temps est juste.
+- [ ] Pause, puis reprise : le temps cumulé est conservé.
+- [ ] Je démarre un 2e bloc : confirmation, puis le 1er est en pause et le 2e tourne.
+- [ ] Je termine un bloc avec note : je corrige le temps, je saisis « Où j'en suis » et je valide. Le bloc passe en « Fait », en fin de carrousel, et compte dans la jauge s'il est minimum.
+- [ ] Le lendemain, la carte du bloc affiche la note de la veille, avec « Hier ».
+- [ ] Bloc laissé en cours avant minuit : le bandeau apparaît le lendemain et je peux le terminer.
+- [ ] Démarré sur le téléphone, je le vois en cours sur le PC avec le bon temps.
 
 ### Prochaine étape précise
 
-Lot 4 livré (récap `docs/lots/lot-4.md`, recette en attente). Démarrer le Lot 5 (Blocs) sur `feat/lot-5-blocks`, créée depuis `feat/lot-4-today` (D-012).
+Étape 1 : écrire `src/features/blocks/domain.ts` et ses tests.
 
 ### Points en suspens
 
-- Recettes des Lots 2, 3 et 4 par le propriétaire ; merger dans `main` dans l'ordre.
+- Recettes des Lots 2 à 5 par le propriétaire ; merger dans `main` dans l'ordre.
 
 ## Lots terminés
 
