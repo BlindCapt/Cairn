@@ -6,7 +6,45 @@ Journal des décisions prises en cours de réalisation qui ne sont pas écrites 
 Les décisions du §12 de `docs/mvp-plan.md` sont **adoptées** telles qu'elles sont proposées (validées le 2026-12-01).
 
 ## D-001 — Maquettes gardées hors du dépôt (2026-12-01, ouverture)
+
 Contexte : les maquettes (`docs/mockups/*.png`) contiennent des exemples qui ressemblent à des données personnelles réelles, et le dépôt est public. · Options envisagées : les commiter ; les garder en local. · Décision : `docs/mockups/` est ajouté au `.gitignore`. Les maquettes restent la référence locale pour les fonctionnalités et les parcours. · Raison : règle « jamais de donnée personnelle dans le dépôt » ; choix validé par le propriétaire. · Réversible : oui (des versions anonymisées pourront être commitées).
 
 ## D-002 — Le script de tests SQL est créé dans le Lot 1 (2026-12-01, ouverture)
+
 Contexte : le Lot 1 parle d'intégrer « le script de tests SQL existant » à `supabase/tests/`, mais aucun script n'existe dans le dépôt. · Options envisagées : demander le script ; l'écrire. · Décision : le Lot 1 écrit `supabase/tests/` (stub `auth` + tests de contraintes, RLS, clés composites, `return_overdue_captures`, un seul bloc `running`). · Raison : le plan exige ces tests en CI dès le Lot 1 ; sans impact sur le comportement visible. · Réversible : oui.
+
+## D-003 — Feuilles et dialogues sur le `<dialog>` natif (2026-12-01, Lot 1)
+
+Contexte : la feuille du bas et la confirmation doivent piéger le focus, gérer Échap et rendre le focus. · Options envisagées : composant maison (portail + piège de focus) ; `<dialog>` natif avec `showModal()`. · Décision : `<dialog>` natif, piloté par `useModalDialog` ; focus initial via `data-autofocus`, retour du focus géré explicitement ; un stand-in minimal dans `src/test/setup.ts` car jsdom ne gère pas `showModal()`. · Raison : piège de focus, page inerte et Échap fournis par le navigateur, sans dépendance. · Réversible : oui.
+
+## D-004 — Onglet Semaine retiré de la navigation et de la route (2026-12-01, Lot 1)
+
+Contexte : §12.1, Semaine masqué en v0.1. · Options envisagées : route cachée gardée ; redirection. · Décision : plus de route `/week` en v0.1 (redirection vers Aujourd'hui) ; le dossier `features/week` reste pour la v0.2. · Raison : pas d'écran vide atteignable, pas de cul-de-sac. · Réversible : oui.
+
+## D-005 — Pas de bouton flottant visible avant le Lot 6 (2026-12-01, Lot 1)
+
+Contexte : le Lot 1 demande l'« emplacement » du bouton flottant, branché au Lot 6. · Options envisagées : bouton visible inactif ; place réservée seulement. · Décision : le composant `Fab` existe et la mise en page réserve sa place (marge basse), mais il n'est affiché qu'au Lot 6. · Raison : §3.1, aucun bouton mort. · Réversible : oui.
+
+## D-006 — Bandeau « Hors connexion » dans le shell (2026-12-01, Lot 1)
+
+Contexte : critère « coupure réseau simulée : un message calme apparaît », alors qu'aucun écran du Lot 1 ne charge de données. · Options envisagées : n'afficher l'erreur qu'au chargement des données (Lots 2+) ; bandeau d'état réseau. · Décision : bandeau calme (`role="status"`) tant que `navigator.onLine` est faux, en plus de l'écran « Réessayer » au démarrage hors ligne et des `ErrorState` des écrans. · Raison : rend le critère vérifiable dès le Lot 1 et prévient l'utilisateur avant une saisie qui ne pourrait pas être enregistrée. · Réversible : oui.
+
+## D-007 — Réglages dans `features/settings`, avec une page de vérification des composants (2026-12-01, Lot 1)
+
+Contexte : écran Réglages (§12.9) ; la feuille du bas et le toast doivent être testés sur téléphone alors qu'aucune fonctionnalité ne les utilise encore. · Options envisagées : Réglages dans `app/` ou `auth/` ; page de démonstration cachée par URL (impossible à atteindre dans l'app installée) ; lien depuis Réglages. · Décision : nouvelle fonctionnalité `settings` (`/settings`), et un lien « Vérifier l'affichage des composants » vers `/settings/components`. Rien n'y est enregistré. · Raison : recette possible sur l'app installée. À garder ou retirer au Lot 7 (backlog). · Réversible : oui.
+
+## D-008 — Palette des couleurs de données en TypeScript (2026-12-01, Lot 1)
+
+Contexte : `ColorPicker` (palette fixe issue des tokens) ; or la base stocke la couleur d'un profil en hexadécimal. · Options envisagées : variables CSS lues à l'exécution ; constante TypeScript. · Décision : `src/shared/styles/palette.ts` (8 couleurs nommées, sans rouge, contraste ≥ 3:1 vérifié par test ; la première est la valeur par défaut de la base). · Raison : la valeur enregistrée doit être un hexadécimal connu du code. · Réversible : oui.
+
+## D-009 — Version et numéro de build dans Réglages (2026-12-01, Lot 1)
+
+Contexte : §12.9 (version de l'app) et risque R7 (PWA bloquée sur une vieille version). · Décision : « 0.0.0 · build abc1234 », avec la version de `package.json` et le commit fourni par Vercel (`VERCEL_GIT_COMMIT_SHA`), injectés au build. · Raison : vérifier d'un coup d'œil que l'app installée a récupéré le dernier déploiement. · Réversible : oui.
+
+## D-010 — Démarrage hors ligne : écran « Réessayer » au lieu de la page de connexion (2026-12-01, Lot 1)
+
+Contexte : hors ligne avec un jeton expiré, supabase-js renvoie une erreur réseau et une session nulle, alors que la session est toujours stockée. L'app renvoyait vers `/login`. · Décision : `AuthProvider` ignore `INITIAL_SESSION`, lit l'état initial via `getSession()` et, sur erreur réseau, expose `startupError` ; la garde affiche un écran calme avec « Réessayer » (relancé seul à l'événement `online`). · Raison : cas limite du Lot 1 ; ne jamais faire croire à une déconnexion. · Réversible : oui.
+
+## D-011 — Clavier mobile : `interactive-widget=resizes-content` + `visualViewport` (2026-12-01, Lot 1)
+
+Contexte : risque R9 (clavier Android qui masque les champs des feuilles). · Décision : la balise viewport demande à Chrome Android de redimensionner la mise en page ; la feuille suit aussi `visualViewport` (autres navigateurs), fait défiler le champ actif et garde ses actions dans un pied fixe. · Raison : solution sans dépendance ; à confirmer en recette sur téléphone. · Réversible : oui.
