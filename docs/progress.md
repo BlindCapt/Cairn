@@ -12,11 +12,11 @@ Lot 4 — Aujourd'hui (tâches, jauge, notes) · branche `feat/lot-4-today` (cr�
 
 ### Étapes
 
-- [ ] 1. Notes partagées (`shared/lib/notes.ts` : copie figée `[{label, value}]`, lecture sûre du JSON, champs vides) et domaine d'Aujourd'hui (`features/today/domain.ts` : vue du jour, séparation minimum / bonus, jauge §6.2).
-- [ ] 2. Accès aux données et hooks : exception du jour, coches du jour, sessions de blocs du jour ; cocher / décocher / modifier la note de façon optimiste, doublon (unicité) traité comme un succès.
-- [ ] 3. Composants : jauge « journée minimum » + message de réussite, ligne de tâche (cocher, note affichée, modifier, décocher avec confirmation), feuille de note (« Valider sans note ? »).
-- [ ] 4. Écran Aujourd'hui : date, pastille du profil, jauge, checklist minimum, « En plus, si ça vient », emplacements des blocs et de « Juste aujourd'hui », états (aucun profil, profil vide, chargement, erreur), passage de minuit.
-- [ ] 5. Relecture, documentation, récapitulatif `docs/lots/lot-4.md`.
+- [x] 1. Notes partagées (`shared/lib/notes.ts` : copie figée `[{label, value}]`, lecture sûre du JSON, champs vides) et domaine d'Aujourd'hui (`features/today/domain.ts` : vue du jour, séparation minimum / bonus, jauge §6.2).
+- [x] 2. Accès aux données et hooks : exception du jour, coches du jour, sessions de blocs du jour ; cocher / décocher / modifier la note de façon optimiste, doublon (unicité) traité comme un succès.
+- [x] 3. Composants : jauge « journée minimum » + message de réussite, ligne de tâche (cocher, note affichée, modifier, décocher avec confirmation), feuille de note (« Valider sans note ? »).
+- [x] 4. Écran Aujourd'hui : date, pastille du profil, jauge, checklist minimum, « En plus, si ça vient », emplacements des blocs et de « Juste aujourd'hui », états (aucun profil, profil vide, chargement, erreur), passage de minuit.
+- [x] 5. Relecture, documentation, récapitulatif `docs/lots/lot-4.md`.
 
 ### Critères d'acceptation
 
@@ -29,7 +29,7 @@ Lot 4 — Aujourd'hui (tâches, jauge, notes) · branche `feat/lot-4-today` (cr�
 
 ### Prochaine étape précise
 
-Étape 1 : écrire `src/shared/lib/notes.ts` et `src/features/today/domain.ts` avec leurs tests.
+Lot 4 livré (récap `docs/lots/lot-4.md`, recette en attente). Démarrer le Lot 5 (Blocs) sur `feat/lot-5-blocks`, créée depuis `feat/lot-4-today` (D-012).
 
 ### Points en suspens
 
@@ -37,6 +37,7 @@ Lot 4 — Aujourd'hui (tâches, jauge, notes) · branche `feat/lot-4-today` (cr�
 
 ## Lots terminés
 
+- Lot 4 — Aujourd'hui (tâches, jauge, notes) — livré le 2026-12-01, recette en attente — voir docs/lots/lot-4.md
 - Lot 3 — Profils et semaine type — livré le 2026-12-01, recette en attente — voir docs/lots/lot-3.md
 - Lot 2 — Items — livré le 2026-12-01, recette en attente — voir docs/lots/lot-2.md
 - Lot 1 — Fondations applicatives et shell — terminé le 2026-12-01 — voir docs/lots/lot-1.md
