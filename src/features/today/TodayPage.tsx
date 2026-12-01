@@ -1,13 +1,125 @@
+import { Link } from 'react-router';
 import { SetupGuide } from '@/features/profiles';
-import { EmptyState } from '@/shared/ui';
+import { useToday } from '@/shared/hooks';
+import { capitalize, formatLongDate } from '@/shared/lib/dates';
+import { toUserMessage } from '@/shared/lib/errors';
+import { EmptyState, ErrorState, Skeleton } from '@/shared/ui';
+import type { TodayTask } from './domain';
+import { useCheckItem, useTodayView, useUncheckItem, useUpdateCheckNote } from './hooks';
+import { MinimumGauge } from './MinimumGauge';
+import { TaskRow } from './TaskRow';
+import styles from './Today.module.css';
 
 export function TodayPage() {
   return (
     <SetupGuide>
-      <EmptyState
-        title="Ta journée apparaîtra ici"
-        description="Elle se compose à partir de tes items et de tes profils de journée : une journée minimum claire, le reste en bonus."
-      />
+      <TodayContent />
     </SetupGuide>
+  );
+}
+
+function TodayContent() {
+  const day = useToday();
+  const { view, error, isPending, isRefetching, refetch } = useTodayView(day);
+  const check = useCheckItem(day);
+  const uncheck = useUncheckItem(day);
+  const updateNote = useUpdateCheckNote(day);
+
+  const date = <p className={styles.date}>{capitalize(formatLongDate(day, day))}</p>;
+
+  if (isPending) {
+    return (
+      <>
+        {date}
+        <Skeleton lines={4} label="Chargement de la journée…" />
+      </>
+    );
+  }
+  if (!view) {
+    return (
+      <>
+        {date}
+        <ErrorState message={toUserMessage(error)} onRetry={refetch} retrying={isRefetching} />
+      </>
+    );
+  }
+
+  if (view.kind === 'no-profile') {
+    return (
+      <>
+        {date}
+        <EmptyState
+          title="Pas de profil prévu aujourd’hui"
+          description="Assigne un profil à ce jour dans la semaine type : ta journée minimum s’affichera ici."
+          action={<Link to="/profiles">Régler la semaine type</Link>}
+        />
+      </>
+    );
+  }
+
+  const { profile, minimumTasks, bonusTasks, minimumBlocks, bonusBlocks, gauge } = view;
+  const isEmpty =
+    minimumTasks.length + bonusTasks.length + minimumBlocks.length + bonusBlocks.length === 0;
+
+  const renderTasks = (tasks: TodayTask[], label: string) => (
+    <ul className={styles.tasks} role="list" aria-label={label}>
+      {tasks.map((task) => (
+        <TaskRow
+          key={task.item.id}
+          task={task}
+          onCheck={(note) => check.mutateAsync({ itemId: task.item.id, note })}
+          onUncheck={() => uncheck.mutateAsync(task.item.id)}
+          onNoteChange={(note) => updateNote.mutateAsync({ itemId: task.item.id, note })}
+        />
+      ))}
+    </ul>
+  );
+
+  return (
+    <>
+      <div className={styles.top}>
+        {date}
+        <span className={styles.pill}>
+          {/* The profile color is user data, not a design value. */}
+          <span
+            className={styles.pillDot}
+            style={{ backgroundColor: profile.color }}
+            aria-hidden="true"
+          />
+          <span className="sr-only">Profil du jour : </span>
+          {profile.name}
+        </span>
+      </div>
+
+      {/* Lot 5: block carousel (only when the profile has blocks). */}
+
+      {isEmpty ? (
+        <EmptyState
+          title={`« ${profile.name} » ne contient aucun item`}
+          description="Ajoute des items à ce profil pour composer ta journée."
+          action={<Link to={`/profiles/${profile.id}`}>Composer ce profil</Link>}
+        />
+      ) : (
+        <>
+          {gauge.total > 0 && (
+            <section aria-labelledby="minimum-day" className={styles.section}>
+              <MinimumGauge gauge={gauge} />
+              {minimumTasks.length > 0 && renderTasks(minimumTasks, 'Tâches minimum')}
+            </section>
+          )}
+
+          {/* Lot 6: "Juste aujourd'hui" (one-off tasks from the Capture). */}
+
+          {bonusTasks.length > 0 && (
+            <section aria-labelledby="bonus" className={styles.section}>
+              <h2 id="bonus" className={styles.sectionTitle}>
+                En plus, si ça vient
+              </h2>
+              {renderTasks(bonusTasks, 'Tâches bonus')}
+            </section>
+          )}
+        </>
+      )}
+    </>
   );
 }
