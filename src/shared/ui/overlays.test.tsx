@@ -143,6 +143,22 @@ describe('ConfirmDialog', () => {
     expect(onConfirm).not.toHaveBeenCalled();
   });
 
+  it('can disable only the confirm button', () => {
+    render(
+      <ConfirmDialog
+        open
+        title="T"
+        message="M"
+        confirmLabel="OK"
+        confirmDisabled
+        onConfirm={() => {}}
+        onCancel={() => {}}
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'OK' })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Annuler' })).toBeEnabled();
+  });
+
   it('renders nothing when closed', () => {
     render(
       <ConfirmDialog
