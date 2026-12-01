@@ -1,4 +1,5 @@
 import type { Session } from '@supabase/supabase-js';
+import { useQueryClient } from '@tanstack/react-query';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { classifyError, toUserMessage } from '@/shared/lib/errors';
 import { supabase } from '@/shared/lib/supabase';
@@ -20,6 +21,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [startupError, setStartupError] = useState<string | null>(null);
   const [attempt, setAttempt] = useState(0);
+  const queryClient = useQueryClient();
   // Read once, before the router redirects to /login and drops the URL hash.
   const [linkError] = useState(() => getLinkErrorMessage(window.location.hash));
 
@@ -48,6 +50,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { data } = supabase.auth.onAuthStateChange((event, nextSession) => {
       // The initial state comes from getSession() above, which also reports network errors.
       if (event === 'INITIAL_SESSION') return;
+      // Signed out: forget every cached row, so another account on this device never sees them.
+      if (event === 'SIGNED_OUT') queryClient.clear();
       setSession(nextSession);
       setStartupError(null);
       setLoading(false);
@@ -57,7 +61,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       active = false;
       data.subscription.unsubscribe();
     };
-  }, [attempt]);
+  }, [attempt, queryClient]);
 
   const retry = useCallback(() => {
     setLoading(true);
