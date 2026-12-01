@@ -8,34 +8,31 @@ Maquettes : présentes en local dans `docs/mockups/`, mais **hors du dépôt** (
 
 ## En cours
 
-Lot 6 — Capture et « Juste aujourd'hui » · branche `feat/lot-6-capture` (créée depuis `feat/lot-5-blocks`, D-012) · démarré le 2026-12-01
+Lot 7 — Finition, PWA et sortie de la v0.1 · branche `feat/lot-7-release` (créée depuis `feat/lot-6-capture`, D-012) · démarré le 2026-12-01
 
 ### Étapes
 
-- [x] 1. Domaine de la Capture (`features/capture/domain.ts`) : validation du texte, transitions §6.5, tri de la Capture, regroupement des « Prévues », raccourcis de date, tâches de « Juste aujourd'hui ».
-- [x] 2. Accès aux données et hooks : captures actives, faites aujourd'hui, création, planification, traité / annuler, cocher / décocher, retirer d'aujourd'hui, modifier, supprimer ; rechargement après le retour des tâches non faites.
-- [x] 3. Feuille de capture rapide + bouton flottant (Aujourd'hui, Profils, Items) + raccourci `/capture?quick=1`.
-- [x] 4. Écran Capture : champ d'ajout, liste à trier, actions par ligne (Aujourd'hui, Choisir une date, Traité + Annuler, Modifier, Supprimer), section « Prévues » repliée, compteur dans l'onglet.
-- [x] 5. « Juste aujourd'hui » dans Aujourd'hui (cocher, décocher, retirer d'aujourd'hui), visible aussi sans profil.
-- [x] 6. Relecture, documentation, récapitulatif `docs/lots/lot-6.md`.
+- [ ] 1. Mise à jour de l'app : service worker en mode « prompt », vérification régulière, toast « Nouvelle version disponible » avec « Recharger » (jamais de rechargement automatique pendant une saisie) ; version `0.1.0`.
+- [ ] 2. Passe accessibilité et animations : `prefers-reduced-motion` pour les défilements, relecture des rôles et libellés.
+- [ ] 3. Passe textes : relecture de tous les messages, pluriels, vocabulaire (item, bloc, tâche, capture).
+- [ ] 4. Passe performance et chasse aux bugs (relecture des parcours, requêtes en double, re-rendus).
+- [ ] 5. README à jour, notes de version `v0.1.0`, récapitulatif `docs/lots/lot-7.md`.
+- [ ] 6. Après les recettes des Lots 2 à 7 et leur merge dans `main` : tag `v0.1.0`.
 
 ### Critères d'acceptation
 
-- [ ] Depuis n'importe quel écran principal, je capture une idée en moins de 3 secondes.
-- [ ] Le raccourci « Capture rapide » de l'icône Android ouvre directement la saisie.
-- [ ] J'envoie une capture vers Aujourd'hui : elle apparaît dans « Juste aujourd'hui ». Je la coche.
-- [ ] J'envoie une capture à demain : elle apparaît dans « Prévues ». Le lendemain, elle est dans « Juste aujourd'hui ».
-- [ ] Une tâche prévue hier et non faite est revenue en tête de la Capture.
-- [ ] Traité, puis Annuler : la ligne revient.
-- [ ] En mode avion, j'essaie d'ajouter une capture : message clair, et le texte est toujours là.
+- [ ] Toute la checklist de recette transversale (§4.4) passe.
+- [ ] Aucun bug bloquant ou de perte de données ouvert. Les autres sont dans `backlog.md`.
+- [ ] Un nouveau déploiement est récupéré par l'app installée, sans perte de saisie.
+- [ ] Le tag `v0.1.0` est posé.
 
 ### Prochaine étape précise
 
-Lot 6 livré (récap `docs/lots/lot-6.md`, recette en attente). Démarrer le Lot 7 (Finition, PWA, sortie v0.1) sur `feat/lot-7-release`, créée depuis `feat/lot-6-capture` (D-012). Le tag `v0.1.0` ne sera posé qu'après les recettes et le merge des Lots 2 à 7 dans `main`.
+Étape 1 : passer `vite.config.ts` en `registerType: 'prompt'` et écrire `src/app/UpdatePrompt.tsx` avec `virtual:pwa-register/react`.
 
 ### Points en suspens
 
-- Recettes des Lots 2 à 6 par le propriétaire ; merger dans `main` dans l'ordre.
+- Recettes des Lots 2 à 7 par le propriétaire ; merger dans `main` dans l'ordre ; puis tag `v0.1.0`.
 
 ## Lots terminés
 
