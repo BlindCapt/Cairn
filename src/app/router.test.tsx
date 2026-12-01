@@ -198,7 +198,7 @@ describe('edge cases', () => {
     renderAt('/');
     await screen.findByRole('alert');
     mock().setSessionError(null);
-    act(() => {
+    await act(async () => {
       window.dispatchEvent(new Event('online'));
     });
     expect(
