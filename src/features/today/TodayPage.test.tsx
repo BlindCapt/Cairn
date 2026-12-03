@@ -32,6 +32,11 @@ vi.mock('@/features/blocks/api', () => ({
   updateSession: vi.fn(),
 }));
 
+vi.mock(
+  '@/features/capture/api',
+  async () => (await import('@/features/capture/testServer')).captureApi,
+);
+
 // Today's data layer: checks kept in memory.
 const todayDb = vi.hoisted(() => ({ checks: [] as ItemCheck[] }));
 vi.mock('./api', () => ({
@@ -223,6 +228,16 @@ describe('TodayPage', () => {
     expect(await screen.findByRole('article', { name: 'Bloc projet' })).toHaveTextContent('Fait');
     expect(gauge()).toHaveAttribute('aria-valuenow', '1');
     expect(gauge()).toHaveAttribute('aria-valuemax', '3');
+  });
+
+  it('shows "Juste aujourd’hui" even on a day without profile', async () => {
+    const { serveCaptures, makeCapture } = await import('@/features/capture/testServer');
+    serveCaptures([
+      makeCapture({ text: 'Déposer le colis', status: 'planned', planned_date: '2026-12-01' }),
+    ]);
+    renderToday(data({ week: [{ weekday: 1, profile_id: 'p1', user_id: 'user-1' }] }));
+    expect(await screen.findByRole('checkbox', { name: 'Déposer le colis' })).toBeInTheDocument();
+    serveCaptures([]);
   });
 
   it('explains a day without profile, with a link to the week schedule', async () => {

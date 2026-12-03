@@ -124,3 +124,19 @@ Contexte : §6.4. · Décision : le temps suit le chrono tant qu'il n'est pas co
 ## D-030 — Carrousel à toutes les largeurs (2026-12-01, Lot 5)
 
 Contexte : la maquette PC montre une grille ; les mises en page PC dédiées sont en v0.3 (§2.2). · Décision : carrousel partout (une carte et le début de la suivante sur téléphone, deux cartes à partir de 768 px), avec points et boutons précédent / suivant. · Réversible : oui.
+
+## D-031 — Tâche ponctuelle faite : visible jusqu'au soir grâce à `done_at` (2026-12-01, Lot 6)
+
+Contexte : le schéma impose `planned_date` nulle hors du statut `planned`, mais une tâche faite doit rester visible, cochée, dans « Juste aujourd'hui » jusqu'à la fin du jour. · Décision : cocher passe la tâche en `done` (date prévue effacée, `done_at` = maintenant) ; « Juste aujourd'hui » montre les tâches prévues aujourd'hui et celles faites depuis minuit (heure locale). Décocher la remet `planned` pour aujourd'hui. · Raison : respecte le schéma sans migration. · Réversible : oui.
+
+## D-032 — Replanifier une tâche revenue efface « revenue » (2026-12-01, Lot 6)
+
+Contexte : `returned` sert au badge « Revenue d'hier » (v0.2). · Décision : envoyer une capture vers Aujourd'hui ou une date remet `returned` à faux (la décision consciente a été prise) ; « Annuler » après « Traité » restaure exactement l'état précédent (statut, date, `returned`), donc la ligne revient à sa place. · Réversible : oui.
+
+## D-033 — Actions de la Capture (2026-12-01, Lot 6)
+
+Contexte : « Aujourd'hui · Choisir une date · Traité · menu « … » avec Modifier et Supprimer » ; « Retirer d'aujourd'hui » dans un menu de « Juste aujourd'hui ». · Décision : le menu « … » ouvre une feuille d'actions (Modifier, Supprimer avec confirmation) ; « Choisir une date » ouvre une feuille (Demain, 5 jours suivants, sélecteur de date natif limité à partir d'aujourd'hui) ; dans « Juste aujourd'hui », « Retirer d'aujourd'hui » est un bouton direct sur la ligne, avec « Annuler » dans le toast. « Copier le texte », le badge « revenue » et les raccourcis clavier de la maquette restent pour la v0.2 / v0.3. · Raison : une seule feuille du bas pour tout, moins de taps. · Réversible : oui.
+
+## D-034 — Bouton flottant et compteur (2026-12-01, Lot 6)
+
+Contexte : bouton + sur Aujourd'hui, Profils et Items ; compteur dans l'onglet Capture. · Décision : le bouton est affiché par le shell selon les routes (`fab` dans le `handle`), la feuille de capture rapide est commune ; l'onglet affiche « Capture · 5 » (annoncé « Capture, 5 à trier »). · Réversible : oui.

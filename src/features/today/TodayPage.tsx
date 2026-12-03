@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { BlockCarousel, StaleBlockBanner, type CarouselBlock } from '@/features/blocks';
+import { JustTodaySection } from '@/features/capture';
 import { useItems } from '@/features/items';
 import { SetupGuide } from '@/features/profiles';
 import { useToday } from '@/shared/hooks';
@@ -30,6 +31,8 @@ function TodayContent() {
   const itemsById = new Map((items.data ?? []).map((item) => [item.id, item]));
   // Shown whatever today's profile: a block left running on an earlier day.
   const banner = <StaleBlockBanner today={day} itemsById={itemsById} />;
+  // One-off tasks stay usable whatever the profile (or without one).
+  const justToday = <JustTodaySection today={day} />;
 
   const date = <p className={styles.date}>{capitalize(formatLongDate(day, day))}</p>;
 
@@ -62,6 +65,7 @@ function TodayContent() {
           description="Assigne un profil à ce jour dans la semaine type : ta journée minimum s’affichera ici."
           action={<Link to="/profiles">Régler la semaine type</Link>}
         />
+        {justToday}
       </>
     );
   }
@@ -113,6 +117,9 @@ function TodayContent() {
           description="Ajoute des items à ce profil pour composer ta journée."
           action={<Link to={`/profiles/${profile.id}`}>Composer ce profil</Link>}
         />
+      ) : null}
+      {isEmpty ? (
+        justToday
       ) : (
         <>
           {gauge.total > 0 && (
@@ -122,7 +129,7 @@ function TodayContent() {
             </section>
           )}
 
-          {/* Lot 6: "Juste aujourd'hui" (one-off tasks from the Capture). */}
+          {justToday}
 
           {bonusTasks.length > 0 && (
             <section aria-labelledby="bonus" className={styles.section}>
