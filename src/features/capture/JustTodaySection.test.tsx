@@ -11,6 +11,13 @@ function renderSection() {
   render(<JustTodaySection today={today} />, { wrapper: createWrapper(createTestQueryClient()) });
 }
 
+// done_at comes from the clock: pin it to `today`, or "done today" depends on the real date.
+beforeEach(() => {
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date(2026, 11, 1, 10, 0));
+});
+afterEach(() => vi.useRealTimers());
+
 describe('JustTodaySection', () => {
   it('is hidden when there is nothing for today', async () => {
     serveCaptures([
