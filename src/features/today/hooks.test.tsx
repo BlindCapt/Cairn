@@ -6,7 +6,6 @@ import { todayKeys, useCheckItem, useUncheckItem } from './hooks';
 const api = vi.hoisted(() => ({
   fetchOverrides: vi.fn(async () => []),
   fetchChecks: vi.fn(),
-  fetchBlockSessions: vi.fn(async () => []),
   checkItem: vi.fn(),
   uncheckItem: vi.fn(),
   updateCheckNote: vi.fn(),

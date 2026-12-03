@@ -22,11 +22,20 @@ vi.mock('@/features/items/api', async () => {
   return apis.current.itemsApi;
 });
 
+const blockDb = vi.hoisted(() => ({ sessions: [] as unknown[] }));
+vi.mock('@/features/blocks/api', () => ({
+  BlockConflictError: class extends Error {},
+  fetchBlockSessions: vi.fn(async () => blockDb.sessions),
+  fetchRunningSessions: vi.fn(async () => []),
+  fetchNotedSessions: vi.fn(async () => []),
+  insertSession: vi.fn(),
+  updateSession: vi.fn(),
+}));
+
 // Today's data layer: checks kept in memory.
 const todayDb = vi.hoisted(() => ({ checks: [] as ItemCheck[] }));
 vi.mock('./api', () => ({
   fetchOverrides: vi.fn(async () => []),
-  fetchBlockSessions: vi.fn(async () => []),
   fetchChecks: vi.fn(async (day: string) => todayDb.checks.filter((c) => c.day === day)),
   checkItem: vi.fn(async (itemId: string, day: string, note: unknown) => {
     todayDb.checks.push({
@@ -103,6 +112,7 @@ const gauge = () => screen.getByRole('progressbar', { name: 'Journée minimum' }
 beforeEach(() => {
   vi.clearAllMocks();
   todayDb.checks = [];
+  blockDb.sessions = [];
   // Only the clock is faked: promises and React Query timers run normally.
   vi.useFakeTimers({ toFake: ['Date'] });
   vi.setSystemTime(new Date(2026, 11, 1, 10, 0));
@@ -183,6 +193,36 @@ describe('TodayPage', () => {
     expect(gauge()).toHaveAttribute('aria-valuemax', '3');
     expect(screen.getByText('· blocs inclus')).toBeInTheDocument();
     expect(screen.queryByRole('checkbox', { name: 'Bloc projet' })).not.toBeInTheDocument();
+  });
+
+  it('shows the block carousel and counts a minimum block done today', async () => {
+    const base = data();
+    blockDb.sessions = [
+      {
+        id: 's1',
+        user_id: 'u',
+        item_id: 'bloc',
+        day: '2026-12-01',
+        status: 'done',
+        elapsed_seconds: 3600,
+        resumed_at: null,
+        note: null,
+        started_at: null,
+        ended_at: '2026-12-01T09:00:00Z',
+        updated_at: '',
+      },
+    ];
+    renderToday({
+      ...base,
+      items: [...(base.items ?? []), makeItem({ id: 'bloc', label: 'Bloc projet', type: 'block' })],
+      links: [
+        ...(base.links ?? []),
+        link({ id: 'l5', item_id: 'bloc', level: 'minimum', position: 5 }),
+      ],
+    });
+    expect(await screen.findByRole('article', { name: 'Bloc projet' })).toHaveTextContent('Fait');
+    expect(gauge()).toHaveAttribute('aria-valuenow', '1');
+    expect(gauge()).toHaveAttribute('aria-valuemax', '3');
   });
 
   it('explains a day without profile, with a link to the week schedule', async () => {

@@ -1,5 +1,5 @@
 import type { Session } from '@supabase/supabase-js';
-import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { classifyError, toUserMessage } from '@/shared/lib/errors';
 import { supabase } from '@/shared/lib/supabase';
 import { AuthContext, type AuthContextValue } from './AuthContext';
@@ -64,12 +64,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setAttempt((value) => value + 1);
   }, []);
 
-  // Back online after a failed start: try again without waiting for a tap.
+  // Back online after a failed start: try again without waiting for a tap. Listening from the
+  // start (not only once the error shows) so an early "online" event is never missed.
+  const startupErrorRef = useRef(startupError);
   useEffect(() => {
-    if (!startupError) return;
-    window.addEventListener('online', retry);
-    return () => window.removeEventListener('online', retry);
-  }, [startupError, retry]);
+    startupErrorRef.current = startupError;
+  }, [startupError]);
+  useEffect(() => {
+    const handleOnline = () => {
+      if (startupErrorRef.current) retry();
+    };
+    window.addEventListener('online', handleOnline);
+    return () => window.removeEventListener('online', handleOnline);
+  }, [retry]);
 
   const signOut = useCallback(async () => {
     // Local scope: signing out on this device keeps the user's other devices signed in.
