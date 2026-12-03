@@ -14,5 +14,6 @@ export * from './icons';
 export { DurationField, NumberField } from './NumberField';
 export { ProgressBar } from './ProgressBar';
 export { SegmentedControl, type SegmentedOption } from './SegmentedControl';
+export { SelectField, type SelectOption } from './SelectField';
 export { EmptyState, ErrorState, Skeleton } from './States';
 export { TextArea, TextField } from './TextField';

@@ -3,6 +3,7 @@ export const paths = {
   today: '/',
   capture: '/capture',
   profiles: '/profiles',
+  profile: '/profiles/:profileId',
   items: '/items',
   archivedItems: '/items/archived',
   settings: '/settings',

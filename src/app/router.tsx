@@ -2,7 +2,7 @@ import { createBrowserRouter, Navigate, type RouteObject } from 'react-router';
 import { LoginPage, RequireAuth, RequireGuest } from '@/features/auth';
 import { CapturePage } from '@/features/capture';
 import { ArchivedItemsPage, ItemsPage } from '@/features/items';
-import { ProfilesPage } from '@/features/profiles';
+import { ProfileEditPage, ProfilesPage } from '@/features/profiles';
 import { ComponentsPage, SettingsPage } from '@/features/settings';
 import { TodayPage } from '@/features/today';
 import { AppLayout } from './AppLayout';
@@ -23,6 +23,11 @@ export const routes: RouteObject[] = [
           { path: paths.today, element: <TodayPage />, handle: handle({ title: 'Aujourd’hui' }) },
           { path: paths.capture, element: <CapturePage />, handle: handle({ title: 'Capture' }) },
           { path: paths.profiles, element: <ProfilesPage />, handle: handle({ title: 'Profils' }) },
+          {
+            path: paths.profile,
+            element: <ProfileEditPage />,
+            handle: handle({ title: 'Profil', secondary: true }),
+          },
           { path: paths.items, element: <ItemsPage />, handle: handle({ title: 'Items' }) },
           {
             path: paths.archivedItems,
