@@ -16,6 +16,8 @@ export interface ConfirmDialogProps {
   onCancel: () => void;
   /** Disables the buttons while the confirmed action runs. */
   pending?: boolean;
+  /** Disables only the confirm button (e.g. while checking whether the action is possible). */
+  confirmDisabled?: boolean;
 }
 
 /** The app's only confirmation dialog. Escape or "Annuler" cancels; focus starts on "Annuler". */
@@ -29,6 +31,7 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
   pending = false,
+  confirmDisabled = false,
 }: ConfirmDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
@@ -57,7 +60,7 @@ export function ConfirmDialog({
         <Button data-autofocus onClick={onCancel} disabled={pending}>
           {cancelLabel}
         </Button>
-        <Button variant={tone} onClick={onConfirm} pending={pending}>
+        <Button variant={tone} onClick={onConfirm} pending={pending} disabled={confirmDisabled}>
           {confirmLabel}
         </Button>
       </div>

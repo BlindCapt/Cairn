@@ -48,3 +48,31 @@ Contexte : hors ligne avec un jeton expiré, supabase-js renvoie une erreur rés
 ## D-011 — Clavier mobile : `interactive-widget=resizes-content` + `visualViewport` (2026-12-01, Lot 1)
 
 Contexte : risque R9 (clavier Android qui masque les champs des feuilles). · Décision : la balise viewport demande à Chrome Android de redimensionner la mise en page ; la feuille suit aussi `visualViewport` (autres navigateurs), fait défiler le champ actif et garde ses actions dans un pied fixe. · Raison : solution sans dépendance ; à confirmer en recette sur téléphone. · Réversible : oui.
+
+## D-012 — Lots enchaînés sans attendre la recette (2026-12-01, après le Lot 1)
+
+Contexte : après la recette du Lot 1, le propriétaire demande d'enchaîner directement sur le lot suivant quand rien ne bloque, la recette se faisant à partir des récapitulatifs. · Options envisagées : merger chaque lot dans `main` sans recette ; empiler les branches. · Décision : chaque branche de lot part de la précédente (`feat/lot-3-…` depuis `feat/lot-2-…`) et est poussée pour sa preview ; `main` (production) ne reçoit un lot qu'après le « Recette OK » du propriétaire, dans l'ordre. Les questions bloquantes (§5.2) arrêtent toujours l'exécution. · Raison : respecter la règle « jamais de push sur `main` sans feu vert de recette » tout en avançant. · Réversible : oui.
+
+## D-013 — Items archivés sur un écran dédié (2026-12-01, Lot 2)
+
+Contexte : « lien en bas vers les items archivés ». · Décision : écran `/items/archived` (titre « Items archivés », bouton Retour), lien « Items archivés (n) » en bas de la bibliothèque, affiché seulement s'il y en a au moins un. Restauration par un bouton « Restaurer » avec toast « Annuler ». · Raison : pas de lien vers un écran vide, retour Android naturel. · Réversible : oui.
+
+## D-014 — Création et modification attendent le serveur, archivage et suppression sont optimistes (2026-12-01, Lot 2)
+
+Contexte : §3.2 (retour immédiat) et §3.1 (la saisie n'est jamais perdue). · Décision : dans la feuille, « Créer » / « Enregistrer » passent en attente (bouton désactivé) et la feuille ne se ferme qu'en cas de succès ; en cas d'échec, message calme dans la feuille, saisie conservée. Archiver, restaurer et supprimer mettent la liste à jour tout de suite, avec retour arrière et message en cas d'échec. · Raison : une saisie de formulaire ne doit jamais disparaître sur un échec ; les actions d'un tap doivent être instantanées. · Réversible : oui.
+
+## D-015 — Libellé en double : comparaison sans casse ni accents, archivés inclus (2026-12-01, Lot 2)
+
+Contexte : « avertissement doux à la création ». · Décision : « Écriture » et « ecriture » sont considérés comme le même libellé ; les items archivés comptent (le message précise « (archivé) ») ; aucun avertissement en modification. La création reste possible. · Raison : éviter de recréer par erreur un item archivé. · Réversible : oui.
+
+## D-016 — Après un changement d'item, tout le cache est rechargé (2026-12-01, Lot 2)
+
+Contexte : « je modifie un libellé, et le changement est visible partout ». · Décision : après création, modification, archivage ou suppression d'un item, toutes les requêtes sont invalidées. · Raison : les profils et Aujourd'hui (lots suivants) affichent les items ; c'est simple et sûr pour un usage perso. · Réversible : oui (invalidations ciblées plus tard si besoin).
+
+## D-017 — Le type reste verrouillé tant que l'historique n'est pas connu (2026-12-01, Lot 2)
+
+Contexte : changement de type interdit si l'item a un historique. · Décision : en modification, le choix Tâche / Bloc est désactivé pendant la vérification de l'historique, et aussi si elle échoue (message explicite) ; l'enregistrement réimpose le type d'origine dans ce cas. Le libellé est normalisé (espaces en début, fin et en double supprimés), ainsi que les intitulés des champs de note. · Raison : ne jamais changer le type d'un item avec historique, même hors ligne. · Réversible : oui.
+
+## D-018 — Suppression définitive toujours confirmée (2026-12-01, Lot 2)
+
+Contexte : §3.1 (confirmation pour les actions rares et lourdes, « Annuler » pour les fréquentes). · Décision : supprimer passe par une confirmation qui nomme les profils concernés (ou propose d'archiver si l'item a un historique) ; archiver et restaurer utilisent un toast « Annuler ». · Raison : la suppression est irréversible, l'archivage ne l'est pas. · Réversible : oui.

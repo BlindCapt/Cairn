@@ -8,41 +8,35 @@ Maquettes : présentes en local dans `docs/mockups/`, mais **hors du dépôt** (
 
 ## En cours
 
-Lot 1 — Fondations applicatives et shell · branche `feat/lot-1-foundations` · démarré le 2026-12-01
+Lot 2 — Items (bibliothèque) · branche `feat/lot-2-items` · démarré le 2026-12-01
 
 ### Étapes
 
-- [x] 1. CI GitHub Actions (`npm ci` → lint → typecheck → test → build) + tests SQL dans `postgres:16` (stub `auth`, migrations, `supabase/tests/*.sql`).
-- [x] 2. TanStack Query : dépendance, `QueryClient` (rechargement au focus et à la reconnexion, tentatives limitées), provider, conventions de clés documentées.
-- [x] 3. Couche d'erreurs : traduction des erreurs Supabase / réseau en français (`shared/lib/errors.ts`), `ErrorBoundary` de l'app avec « Recharger ».
-- [x] 4. Kit UI simple : `Button`, `IconButton`, icônes, `TextField`, `TextArea`, `NumberField`, `DurationField`, `Checkbox`, `SegmentedControl`, `Chip`, `Card`, `ProgressBar`, `EmptyState`, `ErrorState`, `Skeleton`, `ColorPicker`, `Fab`.
-- [x] 5. Kit UI interactif : `BottomSheet` (clavier, geste, Échap, focus), `ConfirmDialog`, `Toast` + provider (action « Annuler »).
-- [x] 6. Utilitaires de date français (format long, « Hier », « Demain ») et hook `useToday()` (minute + retour au premier plan, invalidation, retour des captures).
-- [x] 7. Shell : en-tête (titre de l'écran + Réglages), barre du bas à 4 onglets (Semaine masqué), zones sûres, emplacement du bouton flottant, états vides des 4 onglets.
-- [x] 8. Écran Réglages : email du compte, « Se déconnecter » (déplacé depuis le layout), version de l'app.
-- [x] 9. Cas limites : session expirée → retour propre à `/login` ; hors ligne au démarrage → écran calme avec « Réessayer ».
-- [x] 10. Documentation (`architecture.md`, `CLAUDE.md`), relecture du lot, récapitulatif `docs/lots/lot-1.md`.
+- [x] 1. Domaine des items (`features/items/domain.ts`) : validation du formulaire, normalisation (libellé, durée, champs de note), règles de changement de type, tri, résumés affichés, libellé en double ; utilitaire de pluriel partagé.
+- [x] 2. Accès aux données (`api.ts`) et hooks TanStack Query (`hooks.ts`) : liste, création, modification, archivage / restauration optimistes, suppression, usage d'un item (historique, profils).
+- [x] 3. Formulaire d'item (feuille) : libellé, type, durée, validation simple / avec note, champs de note (ajout, suppression, Monter / Descendre), erreurs à côté des champs, avertissement de doublon.
+- [x] 4. Écran Items : liste des actifs, création, modification, archivage (toast « Annuler »), suppression définitive ou proposition d'archivage, 4 états.
+- [x] 5. Écran Items archivés (`/items/archived`) : liste, restauration, 4 états.
+- [x] 6. Relecture, documentation, récapitulatif `docs/lots/lot-2.md`.
 
 ### Critères d'acceptation
 
-Statut à la livraison (2026-12-01) : tous implémentés, en attente de la recette sur téléphone et PC.
-
-- [ ] La CI tourne et est verte sur `main`, y compris les tests SQL. → verte sur la branche ; à confirmer sur `main` après le merge.
-- [ ] Les 4 onglets s'affichent avec un état vide propre. La navigation fonctionne, et le retour Android aussi. → tests `router.test.tsx` ; retour Android en recette.
-- [ ] Une feuille du bas s'ouvre, gère le clavier et se ferme (bouton, geste, Échap sur PC). Le focus revient à l'élément d'origine. → tests `overlays.test.tsx` ; clavier et geste en recette (Réglages → Vérifier l'affichage des composants).
-- [ ] Un toast avec « Annuler » fonctionne. → tests `overlays.test.tsx` ; recette via la même page.
-- [ ] La déconnexion se fait depuis Réglages. → test `router.test.tsx`.
-- [ ] Coupure réseau simulée : un message d'erreur calme apparaît et l'app ne plante pas. → tests `router.test.tsx` (bandeau, démarrage hors ligne) ; mode avion en recette.
+- [ ] Je crée une tâche simple, une tâche avec 2 champs de note et un bloc de 1h30 avec 1 champ. Ils apparaissent dans la liste avec les bonnes indications.
+- [ ] Je modifie un libellé, et le changement est visible partout.
+- [ ] J'archive un item : il disparaît de la liste et apparaît dans « Archivés ». Je le restaure.
+- [ ] Je ne peux pas supprimer un item qui a un historique. On me propose l'archivage.
+- [ ] Formulaire invalide : les erreurs sont claires et placées à côté du champ concerné, et la saisie n'est pas perdue.
 
 ### Prochaine étape précise
 
-Attendre le retour de recette du Lot 1 (récap : `docs/lots/lot-1.md`). « Recette OK » → merger `feat/lot-1-foundations` dans `main` (merge simple), pousser `main`, vérifier la CI sur `main`, noter le lot terminé, puis démarrer le Lot 2 (Items). Retours → les classer (bloquant / gênant / mineur), corriger sur la même branche avec un test d'abord.
+Lot 2 livré (récap `docs/lots/lot-2.md`, recette en attente). Démarrer le Lot 3 (Profils et semaine type) sur une branche `feat/lot-3-profiles` créée depuis `feat/lot-2-items` (D-012).
 
 ### Points en suspens
 
-- Recette du Lot 1 à faire par le propriétaire (téléphone + PC).
-- Vérifier que la preview Vercel a les variables `VITE_SUPABASE_URL` / `VITE_SUPABASE_ANON_KEY` et que Supabase accepte les URL de preview comme redirection du lien magique.
+- Recette du Lot 2 par le propriétaire ; ensuite merger `feat/lot-2-items` dans `main`, avant les lots suivants.
 
 ## Lots terminés
 
+- Lot 2 — Items — livré le 2026-12-01, recette en attente — voir docs/lots/lot-2.md
+- Lot 1 — Fondations applicatives et shell — terminé le 2026-12-01 — voir docs/lots/lot-1.md
 - Lot 0 — Socle — fait avant le 2026-12-01 (connexion, routes protégées, PWA, Vercel).
