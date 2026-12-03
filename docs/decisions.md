@@ -96,3 +96,15 @@ Contexte : 7 lignes avec un sélecteur de profil ou « Aucun ». · Décision : 
 ## D-023 — Items archivés visibles dans l'édition d'un profil (2026-12-01, Lot 3)
 
 Contexte : un item archivé reste lié à ses profils, mais est ignoré dans Aujourd'hui (§6.1). · Décision : il reste affiché dans l'édition du profil avec un badge « Archivé » et une explication, pour pouvoir le retirer ; il ne compte pas dans les compteurs ni dans la liste « Depuis la bibliothèque ». · Raison : pas de lien invisible. · Réversible : oui.
+
+## D-024 — « Valider sans note » enregistre la coche sans note (2026-12-01, Lot 4)
+
+Contexte : §6.3, si tous les champs sont vides on demande « Valider sans note ? ». · Décision : confirmer enregistre la coche avec `note = null` ; la tâche cochée propose ensuite « Ajouter une note ». Décocher une tâche dont la note est vide ne demande pas de confirmation (rien ne serait perdu). · Raison : pas de note vide stockée, aucune perte possible. · Réversible : oui.
+
+## D-025 — Une coche avec note attend le serveur, une coche simple est instantanée (2026-12-01, Lot 4)
+
+Contexte : §3.1 (rien de saisi n'est perdu) et §3.2 (retour immédiat). · Décision : cocher / décocher une tâche simple met à jour l'écran et la jauge tout de suite (retour arrière et message en cas d'échec). Valider une note (à la coche ou en modification) garde la feuille ouverte jusqu'à la réponse du serveur ; en cas d'échec, message dans la feuille et note conservée. Une coche déjà faite depuis un autre appareil (unicité) compte comme un succès, puis les coches du jour sont rechargées. · Raison : un tap doit être instantané ; un texte saisi ne doit jamais disparaître. · Réversible : oui.
+
+## D-026 — En-tête d'Aujourd'hui (2026-12-01, Lot 4)
+
+Contexte : « date complète, pastille du profil (non cliquable en v0.1), lien vers Réglages ». · Décision : le titre « Aujourd'hui » et le lien Réglages restent dans l'en-tête du shell ; la date (« Mardi 1 décembre ») et la pastille (couleur + nom, annoncée « Profil du jour : … ») sont en haut de l'écran. · Raison : un seul en-tête cohérent dans toute l'app. · Réversible : oui.

@@ -80,7 +80,13 @@ export default defineConfig({
     globals: true,
     setupFiles: ['./src/test/setup.ts'],
     // Fixed time zone ahead of UTC, so date tests can catch UTC/local mix-ups.
-    env: { TZ: 'Europe/Paris' },
+    env: {
+      TZ: 'Europe/Paris',
+      // Placeholders so modules can load without .env.local (CI). Tests never reach Supabase:
+      // they mock the client or the data layer, and this URL points nowhere.
+      VITE_SUPABASE_URL: 'http://127.0.0.1:1',
+      VITE_SUPABASE_ANON_KEY: 'test-anon-key',
+    },
     css: { modules: { classNameStrategy: 'non-scoped' } },
   },
 });

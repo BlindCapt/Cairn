@@ -33,6 +33,10 @@ On compose maintenant ses journées : des profils (nom, couleur) qui rassemblent
 - Couverts : positions (montée, descente, haut, bas, bords, renumérotation sans place ou avec collisions, 30 déplacements successifs sans doublon), profil du jour (exception, semaine type, aucun, autre date), jours concernés et messages, compteurs sans archivés, résumés, noms et repères ; optimisme et retour arrière (ordre, retrait, semaine type) ; écran Profils (liste et compteurs, état vide, premier profil « tous les jours », doublon, nom obligatoire, semaine type et « Aucun », erreur + Réessayer) ; édition (réglages par profil pour un même item, niveau, repère normalisé, ordre conservé côté serveur, retrait + Annuler, ajout depuis la bibliothèque en bonus / fin / sans repère, nouvel item avec niveau et repère, renommer / recolorer, suppression avec jours nommés puis retour à la liste, profil vide, profil introuvable) ; démarrage rapide.
 - **Non couvert automatiquement** : rendu visuel, sélecteur natif sur téléphone, durée réelle du démarrage rapide.
 
+## Correction après livraison
+
+- La CI de cette branche était rouge à la livraison (non vérifiée de mon côté) : des tests chargeaient le client Supabase sans `.env.local`, absent en CI. Les tests ont maintenant des réglages factices (`vite.config.ts`), et un test d'effet a été rendu asynchrone. CI verte depuis.
+
 ## Recette à faire (sur téléphone + PC)
 
 - [ ] **Deux profils qui partagent un item** : Profils → « Nouveau » → « Semaine » → dans l'édition, « Ajouter » → ajouter 2 items de la bibliothèque, passer l'un en « Minimum » et lui donner un repère (« après le déjeuner »). Créer « Week-end », y ajouter le même item, le laisser en « Bonus » avec un autre repère. → Chaque profil garde ses propres réglages ; la liste des profils affiche les bons compteurs.

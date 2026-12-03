@@ -149,7 +149,7 @@ describe('router, signed in', () => {
   it('returns overdue captures once, with the local date', async () => {
     renderAt('/');
     await screen.findByRole('heading', { level: 1, name: 'Aujourd’hui' });
-    expect(mock().client.rpc).toHaveBeenCalledTimes(1);
+    await waitFor(() => expect(mock().client.rpc).toHaveBeenCalledTimes(1));
     expect(mock().client.rpc).toHaveBeenCalledWith('return_overdue_captures', {
       today: toLocalISODate(),
     });
