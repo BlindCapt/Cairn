@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { Item } from '@/features/items';
+import { scrollBehavior } from '@/shared/lib/motion';
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -76,7 +77,7 @@ export function BlockCarousel({ blocks, today, itemsById }: BlockCarouselProps) 
   useEffect(() => {
     if (!runningId) return;
     const slide = trackRef.current?.querySelector<HTMLElement>(`[data-item="${runningId}"]`);
-    slide?.scrollIntoView?.({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    slide?.scrollIntoView?.({ behavior: scrollBehavior(), inline: 'center', block: 'nearest' });
   }, [runningId]);
 
   function start(block: CarouselBlock, pauseFirst: BlockSession | null) {
@@ -100,7 +101,7 @@ export function BlockCarousel({ blocks, today, itemsById }: BlockCarouselProps) 
   function scrollTo(index: number) {
     const slides = trackRef.current?.querySelectorAll<HTMLElement>('[data-item]');
     const target = slides?.[Math.max(0, Math.min(index, (slides?.length ?? 1) - 1))];
-    target?.scrollIntoView?.({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    target?.scrollIntoView?.({ behavior: scrollBehavior(), inline: 'center', block: 'nearest' });
     setCurrent(Math.max(0, Math.min(index, sorted.length - 1)));
   }
 

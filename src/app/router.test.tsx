@@ -165,6 +165,34 @@ describe('router, signed in', () => {
     });
   });
 
+  it('forgets cached data when signing out', async () => {
+    mock().setSession(fakeSession);
+    mock().setTableResult('items', {
+      data: [
+        {
+          id: 'i1',
+          label: 'Secret',
+          type: 'task',
+          note_fields: [],
+          archived_at: null,
+          duration_min: null,
+        },
+      ],
+      error: null,
+    });
+    const router = renderAt('/items');
+    expect(await screen.findByText('Secret')).toBeInTheDocument();
+    // Another account signs in on the same device: its library is empty.
+    mock().setTableResult('items', { data: [], error: null });
+    act(() => mock().emit('SIGNED_OUT', null));
+    await screen.findByRole('heading', { level: 1, name: 'Connexion' });
+    act(() => mock().emit('SIGNED_IN', fakeSession));
+    await screen.findByRole('heading', { level: 1, name: 'Aujourd’hui' });
+    await act(() => router.navigate('/items'));
+    expect(await screen.findByText('Aucun item')).toBeInTheDocument();
+    expect(screen.queryByText('Secret')).not.toBeInTheDocument();
+  });
+
   it('signs out from Settings and goes back to /login', async () => {
     const router = renderAt('/settings');
     fireEvent.click(await screen.findByRole('button', { name: 'Se déconnecter' }));

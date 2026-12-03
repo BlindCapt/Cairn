@@ -19,7 +19,9 @@ export default defineConfig({
   plugins: [
     react(),
     VitePWA({
-      registerType: 'autoUpdate',
+      // The new version waits until the user taps "Recharger" (src/app/UpdatePrompt.tsx):
+      // the app never reloads by itself while something is being typed.
+      registerType: 'prompt',
       // Icons are already precached by globPatterns below.
       includeManifestIcons: false,
       manifest: {

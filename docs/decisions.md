@@ -140,3 +140,11 @@ Contexte : « Aujourd'hui · Choisir une date · Traité · menu « … » avec 
 ## D-034 — Bouton flottant et compteur (2026-12-01, Lot 6)
 
 Contexte : bouton + sur Aujourd'hui, Profils et Items ; compteur dans l'onglet Capture. · Décision : le bouton est affiché par le shell selon les routes (`fab` dans le `handle`), la feuille de capture rapide est commune ; l'onglet affiche « Capture · 5 » (annoncé « Capture, 5 à trier »). · Réversible : oui.
+
+## D-035 — Mise à jour de l'app installée : « Recharger » proposé, jamais imposé (2026-12-01, Lot 7)
+
+Contexte : Lot 7, choisir entre mise à jour silencieuse au prochain lancement et toast « Nouvelle version disponible », sans jamais recharger pendant une saisie. · Décision : service worker en mode `prompt` ; un bandeau « Nouvelle version disponible » propose « Recharger » ou « Plus tard » ; l'app vérifie les mises à jour toutes les heures et au retour au premier plan. Sans action, la nouvelle version s'applique au prochain redémarrage complet de l'app. · Raison : aucune saisie interrompue ; la version visible dans Réglages permet de vérifier. Note : l'app déjà installée (Lot 1, mode `autoUpdate`) passera à ce mode au premier redémarrage complet après le déploiement. · Réversible : oui.
+
+## D-036 — Page « Vérifier l'affichage des composants » conservée ; cache vidé à la déconnexion (2026-12-01, Lot 7)
+
+Contexte : B-02 (garder ou retirer la page de vérification) et chasse aux bugs. · Décision : la page reste dans Réglages (utile pour les recettes des versions suivantes, rien n'y est enregistré). À la déconnexion, tout le cache de données est vidé, pour qu'un autre compte sur le même appareil ne voie jamais les données précédentes. · Réversible : oui.

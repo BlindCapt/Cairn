@@ -2,7 +2,10 @@
   position: fixed;
   z-index: var(--z-toast);
   inset-inline: 0;
-  bottom: calc(var(--nav-height) + var(--space-4) + env(safe-area-inset-bottom));
+  /* Above the bottom navigation and the floating button. */
+  bottom: calc(
+    var(--nav-height) + var(--fab-size) + var(--space-4) * 2 + env(safe-area-inset-bottom)
+  );
   display: flex;
   justify-content: center;
   padding-inline: var(--space-4);
